@@ -1,0 +1,26 @@
+.content {
+  position: relative;
+  z-index: 1;
+  margin-left: var(--sidebar-w);
+  padding-top: var(--offset-top);
+  padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom));
+}
+
+.skip {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 200;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translate(-50%, -200%);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.skip:focus {
+  transform: translate(-50%, 0);
+}
