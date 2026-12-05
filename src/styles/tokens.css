@@ -1,0 +1,57 @@
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Consolas, monospace;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sidebar-w: 260px;
+  --item-h: 44px;
+  --topbar-h: 44px;
+  --subnav-h: 0px;
+  --bottomnav-h: 0px;
+  --offset-top: calc(var(--topbar-h) + var(--subnav-h));
+}
+
+:root,
+[data-theme='light'] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --fill: rgb(0 0 0 / 0.04);
+  --fill-strong: rgb(0 0 0 / 0.07);
+  --ink: #0f0f10;
+  --muted: #6b6b70;
+  --line: rgb(0 0 0 / 0.09);
+  --line-strong: rgb(0 0 0 / 0.18);
+  --accent: #0284c7;
+  --accent-soft: rgb(2 132 199 / 0.1);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b0b0c;
+  --surface: #131315;
+  --fill: rgb(255 255 255 / 0.04);
+  --fill-strong: rgb(255 255 255 / 0.08);
+  --ink: #f2f2f0;
+  --muted: #85858b;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --accent: #38bdf8;
+  --accent-soft: rgb(56 189 248 / 0.12);
+  color-scheme: dark;
+}
+
+@media (max-width: 989.98px) {
+  :root {
+    --sidebar-w: 68px;
+    --item-h: 48px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --sidebar-w: 0px;
+    --topbar-h: 0px;
+    --subnav-h: 106px;
+    --bottomnav-h: 66px;
+  }
+}
