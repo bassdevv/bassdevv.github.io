@@ -1,0 +1,48 @@
+.trigger svg {
+  transition: transform 0.6s var(--ease-out);
+}
+
+.trigger:hover svg {
+  transform: rotate(60deg);
+}
+
+.panel {
+  position: fixed;
+  inset: auto;
+  top: calc(env(safe-area-inset-top) + 54px);
+  right: 0.6rem;
+  margin: 0;
+  min-width: 210px;
+  padding: 0.5rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 14px 40px -18px rgb(0 0 0 / 0.45);
+  --ctrl-h: 36px;
+}
+
+.panel:popover-open {
+  display: flex;
+  animation: panel-in 0.25s var(--ease-out);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0.3rem 0.3rem 0.5rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

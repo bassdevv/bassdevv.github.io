@@ -1,0 +1,116 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .bar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 30;
+    height: calc(var(--subnav-h) + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.top {
+  flex: none;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.6rem 0 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.6rem 0 0.75rem;
+}
+
+.group {
+  display: none;
+}
+
+.nav {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.pills {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: pills-in 0.45s var(--ease-out);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+
+.active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  --ctrl-h: 36px;
+}
+
+@keyframes pills-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+@media (min-width: 560px) and (max-width: 767.98px) {
+  .group {
+    display: block;
+    flex: none;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  .group::before {
+    content: '~/';
+    color: var(--muted);
+  }
+}
