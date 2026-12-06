@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import diplomaLarge from '../assets/education/diploma-1200.webp'
 import diplomaFull from '../assets/education/diploma-2000.webp'
 import diplomaSmall from '../assets/education/diploma-700.webp'
+import unab from '../assets/education/unab.webp'
 import { Section } from '../components/Section'
 import { useI18n } from '../i18n/useI18n'
 import { BadgeCarousel } from './BadgeCarousel'
@@ -27,7 +28,10 @@ export function Education() {
             <em className={styles.mark}>{e.degreeMark}</em>
             {e.degreeAfter && ` ${e.degreeAfter}`}
           </h3>
-          <p className={styles.school}>{e.school}</p>
+          <p className={styles.school}>
+            <img className={styles.logo} src={unab} alt="" aria-hidden width={40} height={40} />
+            {e.school}
+          </p>
 
           <div className={styles.track} role="img" aria-label={e.timelineLabel}>
             <span className={styles.rail} aria-hidden>

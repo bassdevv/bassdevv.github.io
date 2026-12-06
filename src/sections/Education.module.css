@@ -41,9 +41,23 @@
 }
 
 .school {
-  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
   font-size: clamp(1rem, 1.3vw, 1.1rem);
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.logo {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.6rem;
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 4px 10px -6px rgb(17 22 28 / 0.4);
 }
 
 .track {
