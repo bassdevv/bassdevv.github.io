@@ -11,9 +11,10 @@
   gap: 0.4rem;
   height: 34px;
   padding: 0 0.9rem;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
+  box-shadow: var(--highlight), var(--shadow);
   color: var(--muted);
   font-size: 0.84rem;
   font-weight: 500;
@@ -66,15 +67,17 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 0.35rem 0.65rem;
-  border: 1px solid transparent;
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   background: var(--surface);
+  box-shadow: var(--highlight), var(--shadow);
   text-align: center;
   color: inherit;
   font: inherit;
   cursor: pointer;
   transition:
     border-color 0.3s var(--ease),
+    box-shadow 0.4s var(--ease),
     transform 0.4s var(--ease-out);
 }
 
@@ -84,8 +87,9 @@
 }
 
 .card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: var(--highlight), var(--shadow-hover);
+  transform: translateY(-3px);
 }
 
 .logo {
@@ -143,7 +147,8 @@
   background: var(--surface);
   color: var(--ink);
   text-align: left;
-  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.55);
+  box-shadow: var(--highlight), 0 24px 48px -20px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(12px);
   transform: translateX(calc(-50% + var(--shift)));
   animation: bubble-in 0.25s var(--ease-out);
 }

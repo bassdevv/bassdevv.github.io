@@ -1,4 +1,4 @@
-import { HexField } from './components/background/HexField'
+import { Backdrop } from './components/background/Backdrop'
 import { Footer } from './components/layout/Footer'
 import { TopBar } from './components/layout/TopBar'
 import { BottomNav } from './components/nav/BottomNav'
@@ -27,7 +27,7 @@ export default function App() {
       <a href="#main" className={styles.skip}>
         {t.ui.skip}
       </a>
-      <HexField />
+      <Backdrop />
       <Sidebar active={active} />
       <TopBar active={active} />
       <SubNav active={active} />
