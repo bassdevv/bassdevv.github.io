@@ -101,14 +101,17 @@ export const en: Dictionary = {
   },
   pet: {
     label: 'Mini Bastián, click to hear something',
-    hello: "Hi! I'm Bastián.",
+    hello: "Hi! I'm Bassdevv. 😁",
     lines: [
-      'I love creating.',
-      'Check out my tech stack.',
-      'Got a project? Write to me.',
-      'Computer and Informatics Engineer.',
+      'Check out my tech stack. 👀',
+      'Got a project? Write to me. 📩',
+      'Hello World! 🌍',
+      'Works on my machine. 😅',
+      'Ignore me and I fall asleep. 😴',
+      'Thanks for stopping by. 🙌',
     ],
-    sleep: 'zzz…',
+    tickle: 'That tickles! 🤣',
+    laugh: 'ha',
   },
   footer: {
     prompt: 'Got a project in mind?',

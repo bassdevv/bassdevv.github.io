@@ -61,6 +61,9 @@ const EYE_RANGE = { x: 3.2, y: 2.4 }
 type Phase = 'shown' | 'leaving' | 'hidden' | 'arriving'
 
 const WARP_MS = 1100
+const TICKLE_GAP = 400
+const LINE_DELAY = 280
+const LAUGH_MS = 1300
 const MIN_GAP = 900
 const SECTION_SETTLE = 700
 const HIT_ALPHA = 40
@@ -87,11 +90,16 @@ export function Pet({ active }: { active: SectionId }) {
   const sleeping = useRef(false)
   const lastActivity = useRef<Pose | undefined>(undefined)
   const lineIndex = useRef(0)
+  const lastClick = useRef(0)
+  const lineTimer = useRef(0)
   const bubbleTimer = useRef(0)
   const pendingTimer = useRef(0)
   const lastSwitch = useRef(0)
   const hitMaps = useRef<Partial<Record<Pose, ImageData>>>({})
   const [hit, setHit] = useState(false)
+  const [laughing, setLaughing] = useState(0)
+  const [laughBits, setLaughBits] = useState<CSSProperties[]>([])
+  const laughTimer = useRef(0)
   const enabled = usePetEnabled()
   const [phase, setPhase] = useState<Phase>(enabled ? 'shown' : 'hidden')
   const [wasEnabled, setWasEnabled] = useState(enabled)
@@ -279,6 +287,8 @@ export function Pet({ active }: { active: SectionId }) {
       window.clearTimeout(bubbleTimer.current)
       window.clearTimeout(swapTimer.current)
       window.clearTimeout(pendingTimer.current)
+      window.clearTimeout(lineTimer.current)
+      window.clearTimeout(laughTimer.current)
     },
     [],
   )
@@ -312,19 +322,55 @@ export function Pet({ active }: { active: SectionId }) {
 
   const onClick = (e: ReactMouseEvent) => {
     if (e.detail > 0 && !isOnFigure(e.clientX, e.clientY)) return
-    figureRef.current?.animate(
+    const now = performance.now()
+    const rapid = now - lastClick.current < TICKLE_GAP
+    lastClick.current = now
+    window.clearTimeout(lineTimer.current)
+    const figure = figureRef.current
+    if (rapid) {
+      figure?.animate(
+        [
+          { transform: 'none' },
+          { transform: 'rotate(-7deg)', offset: 0.18 },
+          { transform: 'rotate(6deg)', offset: 0.4 },
+          { transform: 'rotate(-4deg)', offset: 0.6 },
+          { transform: 'rotate(2deg)', offset: 0.8 },
+          { transform: 'none' },
+        ],
+        { duration: 650, easing: 'ease-in-out' },
+      )
+      say(t.pet.tickle)
+      window.clearTimeout(laughTimer.current)
+      setLaughing((n) => n + 1)
+      setLaughBits(
+        Array.from({ length: 3 }, (_, i) => {
+          const side = Math.random() < 0.5 ? -1 : 1
+          return {
+            '--x': `${side * (6 + Math.random() * 30)}px`,
+            '--r': `${side * (4 + Math.random() * 14)}deg`,
+            animationDelay: `${i * 0.15 + Math.random() * 0.08}s`,
+            fontSize: `${0.66 + Math.random() * 0.2}rem`,
+          } as CSSProperties
+        }),
+      )
+      laughTimer.current = window.setTimeout(() => setLaughing(0), LAUGH_MS)
+      return
+    }
+    figure?.animate(
       [{ transform: 'none' }, { transform: 'translateY(-10px)', offset: 0.45 }, { transform: 'none' }],
       { duration: 480, easing: 'cubic-bezier(0.33, 0, 0.25, 1)' },
     )
-    const lines = t.pet.lines
-    say(lines[lineIndex.current % lines.length])
-    lineIndex.current += 1
+    lineTimer.current = window.setTimeout(() => {
+      const lines = t.pet.lines
+      say(lines[lineIndex.current % lines.length])
+      lineIndex.current += 1
+    }, LINE_DELAY)
   }
 
   if (phase === 'hidden') return null
 
   const warping = phase !== 'shown'
-  const text = warping ? null : pose === 'sleep' ? t.pet.sleep : bubble
+  const text = warping ? null : bubble
 
   return (
     <div ref={dockRef} className={styles.dock} data-phase={phase}>
@@ -349,7 +395,13 @@ export function Pet({ active }: { active: SectionId }) {
         {warping && <span className={styles.hole} aria-hidden />}
         <span className={styles.warp}>
           <span className={styles.ground} data-sitting={SITTING.includes(pose) || undefined} aria-hidden />
-          <span ref={figureRef} className={styles.figure} data-instant={instant || undefined} data-pose={pose}>
+          <span
+            ref={figureRef}
+            className={styles.figure}
+            data-instant={instant || undefined}
+            data-pose={pose}
+            data-laugh={laughing > 0 || undefined}
+          >
             <span className={styles.breath}>
               {(Object.keys(POSES) as Pose[]).map((p) => (
                 <img
@@ -392,6 +444,33 @@ export function Pet({ active }: { active: SectionId }) {
                 </g>
               </svg>
               <img className={styles.blink} src={blink} alt="" draggable={false} />
+            <svg className={styles.laughFace} viewBox="0 0 253 360" aria-hidden>
+              <defs>
+                <filter id="pet-soft" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="0.9" />
+                </filter>
+                <clipPath id="pet-mouth">
+                  <path d="M113 119 Q135 125 157 115 Q153 141 135 144 Q117 142 113 119 Z" />
+                </clipPath>
+              </defs>
+              <g filter="url(#pet-soft)" fill="#d59470">
+                <ellipse cx="107" cy="96" rx="15.5" ry="15" />
+                <ellipse cx="157.5" cy="94" rx="17.5" ry="14.5" />
+                <ellipse cx="107" cy="96" rx="13" ry="12.5" />
+                <ellipse cx="157.5" cy="94" rx="15" ry="12" />
+                <ellipse cx="134" cy="128" rx="25" ry="11" />
+              </g>
+              <g fill="none" stroke="#141010" strokeWidth="3.4" strokeLinecap="round">
+                <path d="M97 100 Q107 86 118 99" />
+                <path d="M145 98 Q157 84 170 96" />
+              </g>
+              <path d="M113 119 Q135 125 157 115 Q153 141 135 144 Q117 142 113 119 Z" fill="#4a1414" />
+              <g clipPath="url(#pet-mouth)">
+                <path d="M112 117 Q135 124 158 113 L158 124 Q135 131 112 126 Z" fill="#fff" />
+                <ellipse cx="136" cy="144" rx="13" ry="8" fill="#e0606a" />
+              </g>
+              <path d="M113 119 Q135 125 157 115 Q153 141 135 144 Q117 142 113 119 Z" fill="none" stroke="#141010" strokeWidth="2.2" strokeLinejoin="round" />
+            </svg>
               <svg className={styles.fxSvg} viewBox="0 0 253 360" aria-hidden>
                 <g className={styles.steam}>
                   <path d="M100 128 c-5 -4 5 -7 0 -11 c-5 -4 5 -7 0 -11" />
@@ -412,6 +491,15 @@ export function Pet({ active }: { active: SectionId }) {
               </svg>
             </span>
           </span>
+          {laughing > 0 && (
+            <span key={laughing} className={styles.laugh} aria-hidden>
+              {laughBits.map((style, i) => (
+                <i key={i} style={style}>
+                  {t.pet.laugh}
+                </i>
+              ))}
+            </span>
+          )}
           <span className={styles.zzz} aria-hidden>
             <i>z</i>
             <i>z</i>

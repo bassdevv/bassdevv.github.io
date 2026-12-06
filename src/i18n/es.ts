@@ -99,14 +99,17 @@ export const es = {
   },
   pet: {
     label: 'Mini Bastián, haz clic para que te diga algo',
-    hello: '¡Hola! Soy Bastián.',
+    hello: '¡Hola! Soy Bassdevv. 😁',
     lines: [
-      'Me gusta crear.',
-      'Revisa mi tech stack.',
-      '¿Tienes un proyecto? Escríbeme.',
-      'Ingeniero en Computación e Informática.',
+      'Revisa mi tech stack. 👀',
+      '¿Tienes un proyecto? Escríbeme. 📩',
+      'Hello World! 🌍',
+      'Funciona en mi máquina. 😅',
+      'Si me ignoras, me duermo. 😴',
+      'Gracias por pasar. 🙌',
     ],
-    sleep: 'zzz…',
+    tickle: '¡Eso hace cosquillas! 🤣',
+    laugh: 'ja',
   },
   footer: {
     prompt: '¿Tienes un proyecto en mente?',
