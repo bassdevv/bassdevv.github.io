@@ -14,28 +14,41 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
-  font-size: 0.84rem;
-  letter-spacing: -0.01em;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0;
 }
 
 .path {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
 }
 
-.group,
+.user {
+  color: var(--muted);
+}
+
 .sep {
   color: var(--muted);
 }
 
-.current {
-  color: var(--ink);
-  font-weight: 500;
-  animation: fade-in 0.4s var(--ease-out);
+.dir {
+  color: var(--accent);
+  font-weight: 600;
+  animation: type-in 0.45s steps(12) both;
+  overflow: hidden;
+}
+
+.caret {
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 0.2em;
+  background: var(--accent);
+  opacity: 0.85;
+  animation: blink 1.1s steps(1) infinite;
 }
 
 .meta {
@@ -70,15 +83,21 @@
 }
 
 .clock {
-  font-family: var(--mono);
-  font-size: 0.78rem;
   color: var(--ink);
-  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes fade-in {
+@keyframes type-in {
   from {
+    max-width: 0;
+  }
+  to {
+    max-width: 24ch;
+  }
+}
+
+@keyframes blink {
+  50% {
     opacity: 0;
   }
 }
@@ -92,7 +111,7 @@
 }
 
 @media (max-width: 989.98px) {
-  .group,
+  .user,
   .sep {
     display: none;
   }

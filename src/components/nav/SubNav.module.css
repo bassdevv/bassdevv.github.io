@@ -27,6 +27,24 @@
   border-bottom: 1px solid var(--line);
 }
 
+.console {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.console > span:first-child,
+.console > span:nth-child(2) {
+  display: inline;
+}
+
+@media (max-width: 379.98px) {
+  .console > span:first-child,
+  .console > span:nth-child(2) {
+    display: none;
+  }
+}
+
 .row {
   flex: 1;
   min-height: 0;
