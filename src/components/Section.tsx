@@ -13,19 +13,61 @@ interface Props {
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-let pointer: { x: number; y: number } | null = null
+const TOP_BAND = 0.35
+const numerals = new Set<HTMLElement>()
+const lastTop = new WeakMap<HTMLElement, number>()
+let topmost: HTMLElement | null = null
+let frame = 0
 
-if (typeof window !== 'undefined') {
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      pointer = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null
-    },
-    { passive: true, capture: true },
-  )
-  document.documentElement.addEventListener('pointerleave', () => {
-    pointer = null
-  })
+const flash = (el: HTMLElement) => {
+  if (el.hasAttribute('data-flash') || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  el.setAttribute('data-flash', '')
+}
+
+const pickTopmost = () => {
+  frame = 0
+  let top: HTMLElement | null = null
+  let topY = Infinity
+  const bottomBar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bottomnav-h')) || 0
+  const floor = window.innerHeight - bottomBar
+  for (const el of numerals) {
+    const section = el.parentElement
+    const ceiling = section ? parseFloat(getComputedStyle(section).scrollMarginTop) || 0 : 0
+    const r = el.getBoundingClientRect()
+    const band = ceiling + (floor - ceiling) * TOP_BAND
+    const prev = lastTop.get(el)
+    lastTop.set(el, r.top)
+    const inBand = r.top >= ceiling && r.top <= band && r.bottom <= floor
+    const crossed = prev !== undefined && ((prev > band && r.top < ceiling) || (prev < ceiling && r.top > band))
+    if ((inBand || crossed) && r.top < topY) {
+      top = el
+      topY = r.top
+    }
+  }
+  if (top && top !== topmost) flash(top)
+  topmost = top
+}
+
+const schedulePick = () => {
+  if (!frame) frame = requestAnimationFrame(pickTopmost)
+}
+
+const watchNumeral = (el: HTMLElement) => {
+  if (!numerals.size) {
+    window.addEventListener('scroll', schedulePick, { passive: true })
+    window.addEventListener('resize', schedulePick)
+  }
+  numerals.add(el)
+  schedulePick()
+  return () => {
+    numerals.delete(el)
+    if (topmost === el) topmost = null
+    if (numerals.size) return
+    cancelAnimationFrame(frame)
+    frame = 0
+    window.removeEventListener('scroll', schedulePick)
+    window.removeEventListener('resize', schedulePick)
+  }
 }
 
 export function Section({ id, hero = false, children }: Props) {
@@ -40,45 +82,9 @@ export function Section({ id, hero = false, children }: Props) {
   const numeralRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.('a[href]')
-      const el = numeralRef.current
-      if (!link || !el || link.getAttribute('href') !== `#${id}`) return
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      el.removeAttribute('data-flash')
-      void el.offsetWidth
-      el.setAttribute('data-flash', '')
-    }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
-  }, [id])
-
-  useEffect(() => {
-    let frame = 0
-    const check = () => {
-      frame = 0
-      const el = numeralRef.current
-      if (!el) return
-      if (!pointer) {
-        el.removeAttribute('data-lit')
-        return
-      }
-      const r = el.getBoundingClientRect()
-      const inside = pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top && pointer.y <= r.bottom
-      el.toggleAttribute('data-lit', inside)
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(check)
-    }
-    window.addEventListener('pointermove', schedule, { passive: true })
-    window.addEventListener('scroll', schedule, { passive: true })
-    document.documentElement.addEventListener('pointerleave', schedule)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('pointermove', schedule)
-      window.removeEventListener('scroll', schedule)
-      document.documentElement.removeEventListener('pointerleave', schedule)
-    }
+    const el = numeralRef.current
+    if (!el) return
+    return watchNumeral(el)
   }, [])
 
   const classes = [styles.section, hero && styles.hero, pending && styles.pending]
