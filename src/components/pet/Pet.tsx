@@ -8,14 +8,17 @@ import {
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react'
+import back from '../../assets/pet/back.webp'
 import blink from '../../assets/pet/blink.webp'
 import coffee from '../../assets/pet/coffee.webp'
 import idle from '../../assets/pet/idle.webp'
 import laptopScreen from '../../assets/pet/laptop-screen.png'
+import landed from '../../assets/pet/landed.webp'
 import laptop from '../../assets/pet/laptop.webp'
 import phoneScreen from '../../assets/pet/phone-screen.png'
 import phone from '../../assets/pet/phone.webp'
 import sleep from '../../assets/pet/sleep.webp'
+import sucked from '../../assets/pet/sucked.webp'
 import think from '../../assets/pet/think.webp'
 import wave from '../../assets/pet/wave.webp'
 import type { SectionId } from '../../config/sections'
@@ -25,6 +28,8 @@ import { usePetEnabled } from './petStore'
 
 const POSES = { idle, wave, think, coffee, sleep, laptop, phone }
 type Pose = keyof typeof POSES
+const STUNTS = { sucked, back, landed }
+type Stunt = keyof typeof STUNTS
 
 const ACTIVITIES: Pose[] = ['laptop', 'coffee', 'think']
 const HOLD: Partial<Record<Pose, [number, number]>> = {
@@ -37,6 +42,10 @@ const HOLD: Partial<Record<Pose, [number, number]>> = {
 }
 const NEXT: Partial<Record<Pose, Pose>> = { laptop: 'phone' }
 const SCREENS: Partial<Record<Pose, string>> = { laptop: laptopScreen, phone: phoneScreen }
+const TAPS: Partial<Record<Pose, string[]>> = {
+  laptop: ['inset(65% 31.2% 25.8% 47.4%)'],
+  phone: ['inset(60.8% 56.1% 34.2% 30.8%)', 'inset(61.4% 40.7% 33.1% 43.5%)'],
+}
 
 const maskOf = (url: string): CSSProperties => ({
   maskImage: `url(${url})`,
@@ -54,13 +63,17 @@ const SECTION_POSE: Record<SectionId, Pose> = {
   contact: 'wave',
 }
 const SITTING: Pose[] = ['laptop', 'phone']
-const POSTURE_MS = 300
+const POSTURE_MS = 420
+const SWAP_MS = 300
 const LOOKING: Pose[] = ['idle', 'wave']
 const EYE_CENTER = { x: 132 / 253, y: 95 / 360 }
 const EYE_RANGE = { x: 3.2, y: 2.4 }
 type Phase = 'shown' | 'leaving' | 'hidden' | 'arriving'
 
 const WARP_MS = 1100
+const LAND_AT = 700
+const LANDED_MS = 1400
+const GREET_DELAY = 500
 const TICKLE_GAP = 400
 const LINE_DELAY = 280
 const LAUGH_MS = 1300
@@ -81,7 +94,6 @@ export function Pet({ active }: { active: SectionId }) {
   const { t } = useI18n()
   const [pose, setPose] = useState<Pose>('idle')
   const [bubble, setBubble] = useState<string | null>(null)
-  const [instant, setInstant] = useState(false)
   const swapTimer = useRef(0)
   const figureRef = useRef<HTMLSpanElement>(null)
   const dockRef = useRef<HTMLDivElement>(null)
@@ -103,10 +115,12 @@ export function Pet({ active }: { active: SectionId }) {
   const enabled = usePetEnabled()
   const [phase, setPhase] = useState<Phase>(enabled ? 'shown' : 'hidden')
   const [wasEnabled, setWasEnabled] = useState(enabled)
+  const [stunt, setStunt] = useState<Stunt | null>(null)
 
   if (enabled !== wasEnabled) {
     setWasEnabled(enabled)
     setPhase(enabled ? 'arriving' : 'leaving')
+    setStunt(enabled ? 'back' : 'sucked')
   }
 
   const say = useCallback((text: string) => {
@@ -115,33 +129,36 @@ export function Pet({ active }: { active: SectionId }) {
     bubbleTimer.current = window.setTimeout(() => setBubble(null), BUBBLE_MS)
   }, [])
 
-  const apply = useCallback((next: Pose) => {
-    if (poseRef.current === next) return
-    lastSwitch.current = performance.now()
-    const changesPosture = SITTING.includes(poseRef.current) !== SITTING.includes(next)
-    poseRef.current = next
+  const hop = useCallback((posture: boolean, swap: () => void) => {
     window.clearTimeout(swapTimer.current)
     const figure = figureRef.current
-    if (!changesPosture || !figure || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInstant(false)
-      setPose(next)
+    if (!figure || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      swap()
       return
     }
-    const down = SITTING.includes(next)
+    const ms = posture ? POSTURE_MS : SWAP_MS
     figure.animate(
       [
         { transform: 'none' },
-        { transform: down ? 'translateY(-3%) scaleY(1.03)' : 'translateY(4%) scaleY(0.94)', offset: 0.3 },
-        { transform: down ? 'translateY(5%) scaleY(0.93)' : 'translateY(-5%) scaleY(1.04)', offset: 0.5 },
+        { transform: posture ? 'translateY(2%) scale(1.05, 0.9)' : 'scale(1.03, 0.95)', offset: 0.3 },
+        { transform: posture ? 'translateY(-8%) scale(0.97, 1.05)' : 'translateY(-4%) scale(0.98, 1.03)', offset: 0.6 },
         { transform: 'none' },
       ],
-      { duration: POSTURE_MS, easing: 'ease-in-out' },
+      { duration: ms, easing: 'ease-in-out' },
     )
-    swapTimer.current = window.setTimeout(() => {
-      setInstant(true)
-      setPose(next)
-    }, POSTURE_MS * 0.45)
+    swapTimer.current = window.setTimeout(swap, ms * 0.5)
   }, [])
+
+  const apply = useCallback(
+    (next: Pose) => {
+      if (poseRef.current === next) return
+      lastSwitch.current = performance.now()
+      const posture = SITTING.includes(poseRef.current) !== SITTING.includes(next)
+      poseRef.current = next
+      hop(posture, () => setPose(next))
+    },
+    [hop],
+  )
 
   const go = useCallback(
     (next: Pose) => {
@@ -187,6 +204,39 @@ export function Pet({ active }: { active: SectionId }) {
     const id = window.setTimeout(() => setPhase(phase === 'leaving' ? 'hidden' : 'shown'), WARP_MS)
     return () => window.clearTimeout(id)
   }, [phase])
+
+  useEffect(() => {
+    const id =
+      phase === 'arriving'
+        ? window.setTimeout(() => setStunt('landed'), LAND_AT)
+        : phase === 'shown' && stunt === 'landed'
+          ? window.setTimeout(() => {
+              sleeping.current = false
+              window.clearTimeout(pendingTimer.current)
+              lastSwitch.current = performance.now()
+              poseRef.current = 'wave'
+              hop(true, () => {
+                setStunt(null)
+                setPose('wave')
+                say(t.pet.hello)
+              })
+            }, LANDED_MS)
+          : 0
+    return () => window.clearTimeout(id)
+  }, [phase, stunt, hop, say, t])
+
+  const greeted = useRef(false)
+
+  useEffect(() => {
+    if (phase === 'arriving') greeted.current = true
+    if (greeted.current || phase !== 'shown') return
+    const id = window.setTimeout(() => {
+      greeted.current = true
+      go('wave')
+      say(t.pet.hello)
+    }, GREET_DELAY)
+    return () => window.clearTimeout(id)
+  }, [phase, go, say, t])
 
   useEffect(() => {
     for (const p of Object.keys(POSES) as Pose[]) {
@@ -363,7 +413,7 @@ export function Pet({ active }: { active: SectionId }) {
         tickle()
         return
       }
-      const stand = SITTING.includes(pose) ? POSTURE_MS : 0
+      const stand = SITTING.includes(pose) ? POSTURE_MS : SWAP_MS
       apply('idle')
       laughTimer.current = window.setTimeout(tickle, stand)
       return
@@ -394,7 +444,7 @@ export function Pet({ active }: { active: SectionId }) {
       <button
         type="button"
         className={styles.pet}
-        data-pose={pose}
+        data-pose={stunt ?? pose}
         aria-label={t.pet.label}
         data-hit={hit || undefined}
         onPointerMove={onPointerMove}
@@ -404,14 +454,20 @@ export function Pet({ active }: { active: SectionId }) {
         onClick={onClick}
         disabled={warping}
       >
-        {warping && <span className={styles.hole} aria-hidden />}
         <span className={styles.warp}>
-          <span className={styles.ground} data-sitting={SITTING.includes(pose) || undefined} aria-hidden />
+          <span className={styles.ground} data-sitting={(!stunt && SITTING.includes(pose)) || undefined} aria-hidden />
+          {warping &&
+            (stunt === 'back' || stunt === 'sucked') &&
+            [2, 1].map((n) => (
+              <span key={n} className={styles.ghost} style={{ '--n': n } as CSSProperties} aria-hidden>
+                <img className={styles.stunt} src={STUNTS[stunt]} alt="" draggable={false} />
+              </span>
+            ))}
           <span
             ref={figureRef}
             className={styles.figure}
-            data-instant={instant || undefined}
-            data-pose={pose}
+            data-pose={stunt ?? pose}
+            data-stunt={stunt ?? undefined}
             data-laugh={laughing > 0 || undefined}
           >
             <span className={styles.breath}>
@@ -422,16 +478,29 @@ export function Pet({ active }: { active: SectionId }) {
                   src={POSES[p]}
                   alt=""
                   draggable={false}
-                  data-on={p === pose || undefined}
+                  data-on={(!stunt && p === pose) || undefined}
+                />
+              ))}
+              {(Object.keys(STUNTS) as Stunt[]).map((s) => (
+                <img
+                  key={s}
+                  className={styles.stunt}
+                  src={STUNTS[s]}
+                  alt=""
+                  draggable={false}
+                  data-on={s === stunt || undefined}
                 />
               ))}
               {(Object.keys(SCREENS) as Pose[]).map((p) => (
-                <span key={p} className={styles.fx} data-on={p === pose || undefined}>
+                <span key={p} className={styles.fx} data-on={(!stunt && p === pose) || undefined}>
+                  {TAPS[p]?.map((clipPath) => (
+                    <img key={clipPath} className={styles.tap} src={POSES[p]} alt="" draggable={false} style={{ clipPath }} />
+                  ))}
                   <span className={styles.sheen} style={maskOf(SCREENS[p]!)} />
                   <span className={styles.glow} style={maskOf(POSES[p])} />
                 </span>
               ))}
-              <svg className={styles.eyes} viewBox="0 0 253 360" data-on={LOOKING.includes(pose) || undefined} aria-hidden>
+              <svg className={styles.eyes} viewBox="0 0 253 360" data-on={(!stunt && LOOKING.includes(pose)) || undefined} aria-hidden>
                 <defs>
                   <clipPath id="pet-eye-l">
                     <ellipse cx="107.4" cy="95.6" rx="9.9" ry="10.2" />
@@ -452,6 +521,35 @@ export function Pet({ active }: { active: SectionId }) {
                   <g className={styles.pupils}>
                     <ellipse className={styles.pupil} cx="156.8" cy="94.4" rx="6.8" ry="7.6" />
                     <circle className={styles.glint} cx="153.6" cy="91.6" r="1.9" />
+                  </g>
+                </g>
+              </svg>
+              <svg
+                className={styles.eyes}
+                viewBox="0 0 253 360"
+                data-on={(!stunt && SITTING.includes(pose)) || undefined}
+                aria-hidden
+              >
+                <defs>
+                  <clipPath id="pet-read-l">
+                    <ellipse cx="109.6" cy="109.6" rx="8.4" ry="8.4" />
+                  </clipPath>
+                  <clipPath id="pet-read-r">
+                    <ellipse cx="151" cy="106" rx="11.8" ry="8.9" />
+                  </clipPath>
+                </defs>
+                <ellipse className={styles.sclera} cx="109.6" cy="109.6" rx="8.4" ry="8.4" />
+                <ellipse className={styles.sclera} cx="151" cy="106" rx="11.8" ry="8.9" />
+                <g clipPath="url(#pet-read-l)">
+                  <g className={styles.reading}>
+                    <ellipse className={styles.pupil} cx="110" cy="110.5" rx="5.2" ry="6" />
+                    <circle className={styles.glint} cx="107.6" cy="108" r="1.6" />
+                  </g>
+                </g>
+                <g clipPath="url(#pet-read-r)">
+                  <g className={styles.reading}>
+                    <ellipse className={styles.pupil} cx="148.5" cy="108" rx="5.8" ry="6.2" />
+                    <circle className={styles.glint} cx="145.8" cy="105.6" r="1.7" />
                   </g>
                 </g>
               </svg>
@@ -509,6 +607,15 @@ export function Pet({ active }: { active: SectionId }) {
                 <i key={i} style={style}>
                   {t.pet.laugh}
                 </i>
+              ))}
+            </span>
+          )}
+          {stunt === 'landed' && (
+            <span className={styles.dizzy} aria-hidden>
+              {[0, 1, 2].map((i) => (
+                <svg key={i} className={styles.star} viewBox="-12 -12 24 24" style={{ '--i': i } as CSSProperties}>
+                  <path d="M0 -10 L2.9 -3.6 L9.5 -3.1 L4.5 1.4 L5.9 8.1 L0 4.6 L-5.9 8.1 L-4.5 1.4 L-9.5 -3.1 L-2.9 -3.6 Z" />
+                </svg>
               ))}
             </span>
           )}

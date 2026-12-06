@@ -32,9 +32,9 @@ export const en: Dictionary = {
     settings: 'Settings',
     langLabel: 'Language',
     themeLabel: 'Theme',
-    petLabel: 'Mini Bastián',
-    petOn: 'Show mini Bastián',
-    petOff: 'Hide mini Bastián',
+    petLabel: 'Bassdevv',
+    petOn: 'Show Bassdevv',
+    petOff: 'Hide Bassdevv',
     toDark: 'Switch to dark mode',
     toLight: 'Switch to light mode',
     soon: 'Under construction',
@@ -100,7 +100,7 @@ export const en: Dictionary = {
     } as Record<string, string>,
   },
   pet: {
-    label: 'Mini Bastián, click to hear something',
+    label: 'Bassdevv, click to hear something',
     hello: "Hi! I'm Bassdevv. 😁",
     lines: [
       'Check out my tech stack. 👀',

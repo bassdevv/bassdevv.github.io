@@ -30,9 +30,9 @@ export const es = {
     settings: 'Configuración',
     langLabel: 'Idioma',
     themeLabel: 'Tema',
-    petLabel: 'Mini Bastián',
-    petOn: 'Mostrar mini Bastián',
-    petOff: 'Ocultar mini Bastián',
+    petLabel: 'Bassdevv',
+    petOn: 'Mostrar Bassdevv',
+    petOff: 'Ocultar Bassdevv',
     toDark: 'Activar modo oscuro',
     toLight: 'Activar modo claro',
     soon: 'En construcción',
@@ -98,7 +98,7 @@ export const es = {
     } as Record<string, string>,
   },
   pet: {
-    label: 'Mini Bastián, haz clic para que te diga algo',
+    label: 'Bassdevv, haz clic para que te diga algo',
     hello: '¡Hola! Soy Bassdevv. 😁',
     lines: [
       'Revisa mi tech stack. 👀',
