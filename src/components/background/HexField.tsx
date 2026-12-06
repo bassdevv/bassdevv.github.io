@@ -6,6 +6,7 @@ const CELL = 24
 const RADIUS = 150
 const DECAY = 0.93
 const AMBIENT = 0.25
+const MAX_ALPHA = 0.4
 
 const randomGlyph = () => Math.floor(Math.random() * GLYPHS.length)
 
@@ -45,7 +46,7 @@ export function HexField() {
       ctx.clearRect(x, y, CELL, CELL)
       if (e <= 0) return
       const glyph = GLYPHS[chars[i]]
-      ctx.globalAlpha = Math.min(1, e * 1.1)
+      ctx.globalAlpha = Math.min(1, e * 1.1) * MAX_ALPHA
       ctx.fillText(e > 0.55 ? glyph.toUpperCase() : glyph, x + CELL / 2, y + CELL / 2)
     }
 

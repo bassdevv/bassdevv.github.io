@@ -39,6 +39,17 @@ export const es = {
     available: 'disponible',
     localTime: 'Mi hora local',
   },
+  about: {
+    lead: 'Construyo software,',
+    leadMuted: 'desde entender el problema hasta dejarlo funcionando.',
+    bio: 'Me gusta crear. Trabajo como freelance, principalmente en sitios web, y colaboro en otros proyectos. Elijo las herramientas según lo que pide cada problema y cuido que el resultado se vea bien, funcione bien y sea fácil de mantener.',
+    factsLabel: 'Datos',
+    facts: [
+      { id: 'name', label: 'Nombre', value: 'Bastián Pérez Gallardo' },
+      { id: 'degree', label: 'Título', value: 'Ingeniero en Computación e Informática' },
+      { id: 'now', label: 'Ahora', value: 'Freelance y colaboraciones' },
+    ],
+  },
   stack: {
     filterLabel: 'Filtrar tecnologías',
     filters: {

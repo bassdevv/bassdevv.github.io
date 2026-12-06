@@ -41,6 +41,17 @@ export const en: Dictionary = {
     available: 'available',
     localTime: 'My local time',
   },
+  about: {
+    lead: 'I build software,',
+    leadMuted: 'from understanding the problem to getting it running.',
+    bio: 'I love creating. I work as a freelancer, mainly on websites, and collaborate on other projects. I choose the tools each problem calls for and make sure the result looks good, works well and is easy to maintain.',
+    factsLabel: 'Details',
+    facts: [
+      { id: 'name', label: 'Name', value: 'Bastián Pérez Gallardo' },
+      { id: 'degree', label: 'Degree', value: 'Computer and Informatics Engineer' },
+      { id: 'now', label: 'Now', value: 'Freelance and collaborations' },
+    ],
+  },
   stack: {
     filterLabel: 'Filter technologies',
     filters: {
