@@ -1,6 +1,7 @@
 import { Footer } from './components/layout/Footer'
 import { TopBar } from './components/layout/TopBar'
 import { BottomNav } from './components/nav/BottomNav'
+import { Pet } from './components/pet/Pet'
 import { Sidebar } from './components/nav/Sidebar'
 import { SubNav } from './components/nav/SubNav'
 import { SECTION_IDS } from './config/sections'
@@ -43,6 +44,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
+      <Pet active={active} />
       <BottomNav active={active} />
     </>
   )

@@ -32,6 +32,9 @@ export const en: Dictionary = {
     settings: 'Settings',
     langLabel: 'Language',
     themeLabel: 'Theme',
+    petLabel: 'Mini Bastián',
+    petOn: 'Show mini Bastián',
+    petOff: 'Hide mini Bastián',
     toDark: 'Switch to dark mode',
     toLight: 'Switch to light mode',
     soon: 'Under construction',
@@ -95,6 +98,17 @@ export const en: Dictionary = {
       github: 'Collaborative work: I use it to host my projects, work as a team through pull requests and automate with Actions.',
       wordpress: 'Content management: I use it to build simple sites and e‑commerce stores.',
     } as Record<string, string>,
+  },
+  pet: {
+    label: 'Mini Bastián, click to hear something',
+    hello: "Hi! I'm Bastián.",
+    lines: [
+      'I love creating.',
+      'Check out my tech stack.',
+      'Got a project? Write to me.',
+      'Computer and Informatics Engineer.',
+    ],
+    sleep: 'zzz…',
   },
   footer: {
     prompt: 'Got a project in mind?',

@@ -30,6 +30,9 @@ export const es = {
     settings: 'Configuración',
     langLabel: 'Idioma',
     themeLabel: 'Tema',
+    petLabel: 'Mini Bastián',
+    petOn: 'Mostrar mini Bastián',
+    petOff: 'Ocultar mini Bastián',
     toDark: 'Activar modo oscuro',
     toLight: 'Activar modo claro',
     soon: 'En construcción',
@@ -93,6 +96,17 @@ export const es = {
       github: 'Trabajo colaborativo: lo uso para alojar mis proyectos, trabajar en equipo con pull requests y automatizar con Actions.',
       wordpress: 'Gestor de contenidos: lo uso para crear sitios simples y tiendas e‑commerce.',
     } as Record<string, string>,
+  },
+  pet: {
+    label: 'Mini Bastián, haz clic para que te diga algo',
+    hello: '¡Hola! Soy Bastián.',
+    lines: [
+      'Me gusta crear.',
+      'Revisa mi tech stack.',
+      '¿Tienes un proyecto? Escríbeme.',
+      'Ingeniero en Computación e Informática.',
+    ],
+    sleep: 'zzz…',
   },
   footer: {
     prompt: '¿Tienes un proyecto en mente?',

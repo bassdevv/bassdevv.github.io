@@ -3,7 +3,6 @@ import { useI18n } from '../../i18n/useI18n'
 import { useTheme } from '../../theme/useTheme'
 import { Segmented } from './Segmented'
 
-/** Light / dark choice as two buttons, used in the settings panel. */
 export function ThemeSwitch() {
   const { theme, toggleTheme } = useTheme()
   const { t } = useI18n()
