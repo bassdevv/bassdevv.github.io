@@ -9,7 +9,8 @@
 }
 
 .leadMuted {
-  color: var(--faint);
+  font-weight: 300;
+  color: var(--ink);
 }
 
 .mark {
