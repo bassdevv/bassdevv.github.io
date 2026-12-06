@@ -323,7 +323,7 @@ export function Pet({ active }: { active: SectionId }) {
   const onClick = (e: ReactMouseEvent) => {
     if (e.detail > 0 && !isOnFigure(e.clientX, e.clientY)) return
     const now = performance.now()
-    const rapid = now - lastClick.current < TICKLE_GAP
+    const rapid = now - lastClick.current < TICKLE_GAP && LOOKING.includes(pose)
     lastClick.current = now
     window.clearTimeout(lineTimer.current)
     const figure = figureRef.current
