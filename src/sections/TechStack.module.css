@@ -1,0 +1,230 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 34px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    transform 0.3s var(--ease-out);
+}
+
+.filter:hover:not([aria-pressed='true']) {
+  color: var(--ink);
+  border-color: var(--muted);
+  background: linear-gradient(var(--fill-strong), var(--fill-strong)), var(--surface);
+}
+
+.filter:active:not([aria-pressed='true']) {
+  transform: scale(0.95);
+}
+
+.filter[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface);
+  font-weight: 600;
+}
+
+.count {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.35rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.3s var(--ease),
+    transform 0.4s var(--ease-out);
+}
+
+.item {
+  animation: card-in 0.5s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 25ms);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  color: var(--ink);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card:hover .logo {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+.name {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+  transition: color 0.3s var(--ease);
+}
+
+.card:hover .name {
+  color: var(--ink);
+}
+
+.item {
+  position: relative;
+}
+
+.item[data-open] {
+  z-index: 5;
+}
+
+.item[data-open] .card {
+  border-color: var(--accent);
+}
+
+.bubble {
+  --shift: 0px;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  z-index: 5;
+  width: 250px;
+  padding: 0.85rem 0.95rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.55);
+  transform: translateX(calc(-50% + var(--shift)));
+  animation: bubble-in 0.25s var(--ease-out);
+}
+
+.bubble[data-side='bottom'] {
+  top: calc(100% + 12px);
+  bottom: auto;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - var(--shift));
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--line-strong);
+  border-top: 0;
+  border-left: 0;
+  background: var(--surface);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.bubble[data-side='bottom']::after {
+  top: -7px;
+  bottom: auto;
+  transform: translateX(-50%) rotate(-135deg);
+}
+
+.note {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .filters {
+    gap: 0.4rem;
+  }
+
+  .filter {
+    height: 32px;
+    padding: 0 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .grid {
+    gap: 0.4rem;
+  }
+
+  .card {
+    width: 68px;
+    gap: 0.4rem;
+    padding: 0.6rem 0.2rem 0.5rem;
+    border-radius: 9px;
+  }
+
+  .logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.64rem;
+  }
+}
