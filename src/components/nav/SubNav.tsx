@@ -2,6 +2,7 @@ import { GROUPS, SECTION_MAP, type SectionId } from '../../config/sections'
 import { useI18n } from '../../i18n/useI18n'
 import { BrandLink } from '../brand/Brand'
 import { SettingsMenu } from '../controls/SettingsMenu'
+import { ConsolePath } from '../layout/ConsolePath'
 import styles from './SubNav.module.css'
 
 export function SubNav({ active }: { active: SectionId }) {
@@ -12,7 +13,8 @@ export function SubNav({ active }: { active: SectionId }) {
   return (
     <header className={styles.bar}>
       <div className={styles.top}>
-        <BrandLink withText />
+        <BrandLink />
+        <ConsolePath active={active} className={styles.console} />
         <div className={styles.controls}>
           <SettingsMenu />
         </div>

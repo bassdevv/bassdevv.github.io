@@ -1,7 +1,7 @@
-import { HexField } from './components/background/HexField'
 import { Footer } from './components/layout/Footer'
 import { TopBar } from './components/layout/TopBar'
 import { BottomNav } from './components/nav/BottomNav'
+import { Pet } from './components/pet/Pet'
 import { Sidebar } from './components/nav/Sidebar'
 import { SubNav } from './components/nav/SubNav'
 import { SECTION_IDS } from './config/sections'
@@ -27,7 +27,6 @@ export default function App() {
       <a href="#main" className={styles.skip}>
         {t.ui.skip}
       </a>
-      <HexField />
       <Sidebar active={active} />
       <TopBar active={active} />
       <SubNav active={active} />
@@ -45,6 +44,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
+      <Pet active={active} />
       <BottomNav active={active} />
     </>
   )

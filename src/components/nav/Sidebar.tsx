@@ -3,6 +3,7 @@ import { SECTIONS, SECTION_IDS, type SectionId } from '../../config/sections'
 import { useI18n } from '../../i18n/useI18n'
 import { BrandLink } from '../brand/Brand'
 import { LangToggle } from '../controls/LangToggle'
+import { PetToggle } from '../controls/PetToggle'
 import { ThemeToggle } from '../controls/ThemeToggle'
 import { NavLink } from './NavLink'
 import styles from './Sidebar.module.css'
@@ -45,7 +46,10 @@ export function Sidebar({ active }: { active: SectionId }) {
         </div>
         <div className={styles.controls}>
           <LangToggle />
-          <ThemeToggle />
+          <div className={styles.buttons}>
+            <PetToggle />
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </aside>

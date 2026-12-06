@@ -47,6 +47,9 @@ export function TechStack() {
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : x.name)}
               >
+                <span className={styles.num} aria-hidden>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <TechIcon name={x.icon} className={styles.logo} />
                 <span className={styles.name}>{x.name}</span>
               </button>

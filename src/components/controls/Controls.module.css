@@ -18,6 +18,40 @@
   background: var(--fill-strong);
 }
 
+.round[data-off] {
+  color: var(--faint);
+}
+
+.face {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--fill-strong);
+  box-shadow: 0 0 0 1.5px var(--accent);
+  transition:
+    filter 0.3s var(--ease),
+    opacity 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.4s var(--ease-out);
+}
+
+.round[data-off] .face,
+.face[data-off] {
+  filter: grayscale(1);
+  opacity: 0.45;
+  box-shadow: 0 0 0 1.5px var(--line-strong);
+}
+
+.round:hover .face {
+  transform: scale(1.08);
+}
+
+.segmented .face {
+  width: 18px;
+  height: 18px;
+}
+
 .round:active {
   transform: scale(0.92);
 }
@@ -42,7 +76,6 @@
   background: var(--fill);
 }
 
-/* sliding highlight under the chosen option */
 .segmented::before {
   content: '';
   position: absolute;
@@ -67,8 +100,7 @@
   border-radius: 7px;
   background: transparent;
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -85,10 +117,9 @@
 
 .segmented button[aria-pressed='true'] {
   color: var(--accent);
-  cursor: default;
 }
 
-.segmented button:active:not([aria-pressed='true']) {
+.segmented button:active {
   transform: scale(0.92);
 }
 

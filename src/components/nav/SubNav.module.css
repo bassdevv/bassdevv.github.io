@@ -27,6 +27,24 @@
   border-bottom: 1px solid var(--line);
 }
 
+.console {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.console > span:first-child,
+.console > span:nth-child(2) {
+  display: inline;
+}
+
+@media (max-width: 379.98px) {
+  .console > span:first-child,
+  .console > span:nth-child(2) {
+    display: none;
+  }
+}
+
 .row {
   flex: 1;
   min-height: 0;
@@ -104,13 +122,8 @@
   .group {
     display: block;
     flex: none;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-  }
-
-  .group::before {
-    content: '~/';
+    font-size: 0.74rem;
+    font-weight: 500;
     color: var(--muted);
   }
 }

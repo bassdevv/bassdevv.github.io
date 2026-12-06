@@ -1,26 +1,17 @@
-import { SECTION_MAP, type SectionId } from '../../config/sections'
+import type { SectionId } from '../../config/sections'
 import { SITE } from '../../config/site'
 import { useClock } from '../../hooks/useClock'
 import { useI18n } from '../../i18n/useI18n'
+import { ConsolePath } from './ConsolePath'
 import styles from './TopBar.module.css'
 
 export function TopBar({ active }: { active: SectionId }) {
   const { t, lang } = useI18n()
   const time = useClock(SITE.timeZone, lang === 'es' ? 'es-CL' : 'en-US')
-  const slug = SECTION_MAP[active].slug
 
   return (
     <header className={styles.bar}>
-      <p className={styles.path}>
-        <span className={styles.user}>
-          {SITE.user}@{SITE.host}
-        </span>
-        <span className={styles.sep}>:</span>
-        <span key={slug} className={styles.dir}>
-          ~/{slug}/
-        </span>
-        <span className={styles.caret} aria-hidden />
-      </p>
+      <ConsolePath active={active} />
 
       <div className={styles.meta}>
         {SITE.available && (

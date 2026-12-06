@@ -7,7 +7,6 @@ export interface SegmentedOption<T extends string> {
   title: string
 }
 
-/** Pill-style group of buttons: the chosen one is highlighted by a sliding indicator. */
 export function Segmented<T extends string>({
   options,
   value,
@@ -37,7 +36,10 @@ export function Segmented<T extends string>({
             aria-pressed={on}
             aria-label={o.title}
             title={o.title}
-            onClick={() => !on && onChange(o.value)}
+            onClick={() => {
+              if (!on) onChange(o.value)
+              else if (options.length === 2) onChange(options[1 - index].value)
+            }}
           >
             {o.label}
           </button>
