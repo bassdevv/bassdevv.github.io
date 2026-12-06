@@ -7,19 +7,18 @@ import styles from './TopBar.module.css'
 export function TopBar({ active }: { active: SectionId }) {
   const { t, lang } = useI18n()
   const time = useClock(SITE.timeZone, lang === 'es' ? 'es-CL' : 'en-US')
-  const slug = SECTION_MAP[active].slug
+  const group = SECTION_MAP[active].group
 
   return (
     <header className={styles.bar}>
       <p className={styles.path}>
-        <span className={styles.user}>
-          {SITE.user}@{SITE.host}
+        <span className={styles.group}>{t.groups[group]}</span>
+        <span className={styles.sep} aria-hidden>
+          /
         </span>
-        <span className={styles.sep}>:</span>
-        <span key={slug} className={styles.dir}>
-          ~/{slug}/
+        <span key={active} className={styles.current}>
+          {t.sections[active]}
         </span>
-        <span className={styles.caret} aria-hidden />
       </p>
 
       <div className={styles.meta}>

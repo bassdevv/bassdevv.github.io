@@ -20,11 +20,10 @@ export function Footer() {
       <div className={styles.top}>
         <div className={styles.intro}>
           <p className={styles.prompt}>
-            <span aria-hidden>$</span> {t.footer.prompt}
+            {t.footer.prompt}
           </p>
           <p className={styles.headline}>
-            {t.footer.headline}
-            <span className={styles.cursor} aria-hidden />
+            {t.footer.headline} <em className={styles.mark}>{t.footer.headlineMark}</em>
           </p>
           <a href="#contact" className={styles.cta}>
             {t.footer.cta}

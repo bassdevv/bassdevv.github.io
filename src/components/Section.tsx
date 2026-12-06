@@ -1,6 +1,6 @@
 import { ArrowDown } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { SECTION_MAP, type SectionId } from '../config/sections'
+import { SECTION_IDS, SECTION_MAP, type SectionId } from '../config/sections'
 import { useInView } from '../hooks/useInView'
 import { useI18n } from '../i18n/useI18n'
 import styles from './Section.module.css'
@@ -11,45 +11,55 @@ interface Props {
   children?: ReactNode
 }
 
+const pad = (n: number) => String(n).padStart(2, '0')
+
 export function Section({ id, hero = false, children }: Props) {
   const { t } = useI18n()
   const [ref, inView] = useInView<HTMLElement>()
   const def = SECTION_MAP[id]
-  const Icon = def.icon
+  const index = SECTION_IDS.indexOf(id)
+  const number = pad(index + 1)
   const titleId = `${id}-title`
   const Heading = hero ? 'h1' : 'h2'
+  const pending = children === undefined
+
+  const classes = [styles.section, hero && styles.hero, pending && styles.pending]
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <section
       id={id}
       ref={ref}
-      className={`${styles.section} ${hero ? styles.hero : ''}`}
+      className={classes}
       data-visible={inView}
+      data-band={index % 2 === 1 || undefined}
       aria-labelledby={titleId}
     >
+      <span className={styles.numeral} aria-hidden>
+        {number}
+      </span>
+
       <header className={styles.header}>
-        <p className={styles.eyebrow}>
-          <span className={styles.tag}>
-            <Icon size={14} strokeWidth={2.2} aria-hidden />
-          </span>
-          <span className={styles.path}>~/{def.slug}/</span>
-          <span className={styles.group}>{'// '}{t.groups[def.group]}</span>
+        <p className={styles.meta}>
+          <span className={styles.index}>{number}</span>
+          <span className={styles.total}>/ {pad(SECTION_IDS.length)}</span>
+          <span className={styles.group}>{t.groups[def.group]}</span>
         </p>
         <Heading id={titleId} className={styles.title}>
           {t.sections[id]}
-          {hero && <span className={styles.cursor} aria-hidden />}
         </Heading>
       </header>
 
       <div className={styles.body}>
         {children ?? (
-          <p className={styles.placeholder}>
-            <span className={styles.prompt} aria-hidden>
-              $
-            </span>
-            {t.ui.soon}
-            <span className={styles.dots} aria-hidden />
-          </p>
+          <div className={styles.placeholder}>
+            <p className={styles.status}>
+              <span className={styles.pulse} aria-hidden />
+              {t.ui.soon}
+            </p>
+            <span className={styles.hatch} aria-hidden />
+          </div>
         )}
       </div>
 

@@ -43,7 +43,8 @@ export const en: Dictionary = {
   },
   about: {
     lead: 'I build software,',
-    leadMuted: 'from understanding the problem to getting it running.',
+    leadMuted: 'from understanding the problem to getting it',
+    leadMark: 'running.',
     bio: 'I love creating. I work as a freelancer, mainly on websites, and collaborate on other projects. I choose the tools each problem calls for and make sure the result looks good, works well and is easy to maintain.',
     factsLabel: 'Details',
     facts: [
@@ -96,8 +97,9 @@ export const en: Dictionary = {
     } as Record<string, string>,
   },
   footer: {
-    prompt: 'echo "got a project in mind?"',
-    headline: "Let's build something",
+    prompt: 'Got a project in mind?',
+    headline: "Let's build",
+    headlineMark: 'something together.',
     cta: 'Go to contact',
     built: 'Built with',
     top: 'Back to top',

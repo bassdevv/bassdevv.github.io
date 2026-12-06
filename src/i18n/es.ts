@@ -41,7 +41,8 @@ export const es = {
   },
   about: {
     lead: 'Construyo software,',
-    leadMuted: 'desde entender el problema hasta dejarlo funcionando.',
+    leadMuted: 'desde entender el problema hasta dejarlo',
+    leadMark: 'funcionando.',
     bio: 'Me gusta crear. Trabajo como freelance, principalmente en sitios web, y colaboro en otros proyectos. Elijo las herramientas según lo que pide cada problema y cuido que el resultado se vea bien, funcione bien y sea fácil de mantener.',
     factsLabel: 'Datos',
     facts: [
@@ -94,8 +95,9 @@ export const es = {
     } as Record<string, string>,
   },
   footer: {
-    prompt: 'echo "¿tienes un proyecto en mente?"',
-    headline: 'Construyamos algo',
+    prompt: '¿Tienes un proyecto en mente?',
+    headline: 'Construyamos',
+    headlineMark: 'algo juntos.',
     cta: 'Ir a contacto',
     built: 'Hecho con',
     top: 'Volver arriba',

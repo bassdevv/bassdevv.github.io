@@ -1,5 +1,6 @@
 :root {
   --sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Consolas, monospace;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -13,46 +14,44 @@
 
 :root,
 [data-theme='light'] {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --fill: rgb(0 0 0 / 0.04);
-  --fill-strong: rgb(0 0 0 / 0.07);
-  --ink: #0f0f10;
-  --muted: #6b6b70;
-  --line: rgb(0 0 0 / 0.09);
-  --line-strong: rgb(0 0 0 / 0.18);
-  --accent: #0284c7;
-  --accent-soft: rgb(2 132 199 / 0.1);
-  --title-from: #0f0f10;
-  --title-to: #55555c;
-  --grid-line: rgb(0 0 0 / 0.045);
-  --glow-a: rgb(56 189 248 / 0.22);
-  --glow-b: rgb(129 140 248 / 0.16);
-  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.9);
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
-  --shadow-hover: 0 1px 2px rgb(0 0 0 / 0.05), 0 16px 36px -16px rgb(2 132 199 / 0.35);
+  --bg: #f3f4f2;
+  --band: #eaecea;
+  --surface: #fbfbfa;
+  --fill: rgb(17 22 28 / 0.04);
+  --fill-strong: rgb(17 22 28 / 0.07);
+  --ink: #11161c;
+  --muted: #5c636b;
+  --faint: #8d939a;
+  --line: rgb(17 22 28 / 0.1);
+  --line-strong: rgb(17 22 28 / 0.2);
+  --accent: #0090dc;
+  --accent-ink: #006fa8;
+  --accent-soft: rgb(0 144 220 / 0.09);
+  --numeral: rgb(17 22 28 / 0.13);
+  --grain-opacity: 0.05;
+  --shadow: 0 1px 2px rgb(17 22 28 / 0.05);
+  --shadow-hover: 0 14px 30px -16px rgb(17 22 28 / 0.28);
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0b0b0c;
-  --surface: #131315;
+  --bg: #0c0e11;
+  --band: #111418;
+  --surface: #161a1f;
   --fill: rgb(255 255 255 / 0.04);
-  --fill-strong: rgb(255 255 255 / 0.08);
-  --ink: #f2f2f0;
-  --muted: #85858b;
+  --fill-strong: rgb(255 255 255 / 0.07);
+  --ink: #eceef0;
+  --muted: #959ca4;
+  --faint: #626a73;
   --line: rgb(255 255 255 / 0.08);
-  --line-strong: rgb(255 255 255 / 0.18);
-  --accent: #38bdf8;
-  --accent-soft: rgb(56 189 248 / 0.12);
-  --title-from: #ffffff;
-  --title-to: #8a8a92;
-  --grid-line: rgb(255 255 255 / 0.04);
-  --glow-a: rgb(56 189 248 / 0.16);
-  --glow-b: rgb(129 140 248 / 0.12);
-  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.06);
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6);
-  --shadow-hover: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(56 189 248 / 0.35);
+  --line-strong: rgb(255 255 255 / 0.17);
+  --accent: #1ec8ff;
+  --accent-ink: #1ec8ff;
+  --accent-soft: rgb(30 200 255 / 0.1);
+  --numeral: rgb(255 255 255 / 0.1);
+  --grain-opacity: 0.06;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-hover: 0 16px 34px -18px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
 

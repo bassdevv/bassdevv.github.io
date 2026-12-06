@@ -1,8 +1,6 @@
 import { useI18n } from '../../i18n/useI18n'
 import styles from './Brand.module.css'
-import { Glitch } from './Glitch'
 
-/** "bd" monogram (same as the favicon), in the wordmark's font. */
 export function BdMark() {
   return (
     <span className={styles.letters}>
@@ -11,7 +9,6 @@ export function BdMark() {
   )
 }
 
-/** One-line wordmark: <bass/devv> */
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={[styles.wordmark, className].filter(Boolean).join(' ')} aria-hidden>
@@ -22,10 +19,6 @@ export function Wordmark({ className }: { className?: string }) {
   )
 }
 
-/**
- * Glitching bd mark linking to the top of the page. With `withText`, it also
- * shows the wordmark and the tagline (only the sidebar does).
- */
 export function BrandLink({
   className,
   textClassName,
@@ -39,9 +32,7 @@ export function BrandLink({
   return (
     <a href="#about" className={[styles.link, className].filter(Boolean).join(' ')} aria-label={t.brand.name}>
       <span className={styles.mark} aria-hidden>
-        <Glitch>
-          <BdMark />
-        </Glitch>
+        <BdMark />
       </span>
       {withText && (
         <span className={[styles.text, textClassName].filter(Boolean).join(' ')}>

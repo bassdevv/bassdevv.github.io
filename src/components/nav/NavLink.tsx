@@ -1,4 +1,4 @@
-import type { SectionDef } from '../../config/sections'
+import { SECTION_IDS, type SectionDef } from '../../config/sections'
 import { useI18n } from '../../i18n/useI18n'
 import styles from './NavLink.module.css'
 
@@ -11,6 +11,7 @@ export function NavLink({ section, active }: Props) {
   const { t } = useI18n()
   const label = t.sections[section.id]
   const Icon = section.icon
+  const number = String(SECTION_IDS.indexOf(section.id) + 1).padStart(2, '0')
 
   return (
     <a
@@ -19,9 +20,11 @@ export function NavLink({ section, active }: Props) {
       aria-current={active ? 'location' : undefined}
       data-label={label}
     >
+      <span className={styles.num} aria-hidden>
+        {number}
+      </span>
       <Icon className={styles.icon} size={18} strokeWidth={1.9} aria-hidden />
       <span className={styles.label}>{label}</span>
-      {active && <span className={styles.caret} aria-hidden />}
     </a>
   )
 }

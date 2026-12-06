@@ -16,25 +16,28 @@ export function AboutMe() {
   return (
     <Section id="about" hero>
       <p className={styles.lead}>
-        {a.lead} <span className={styles.leadMuted}>{a.leadMuted}</span>
+        {a.lead} <span className={styles.leadMuted}>{a.leadMuted}</span>{' '}
+        <em className={styles.mark}>{a.leadMark}</em>
       </p>
 
-      <p className={styles.bio}>{a.bio}</p>
+      <div className={styles.split}>
+        <p className={styles.bio}>{a.bio}</p>
 
-      <dl className={styles.facts} aria-label={a.factsLabel}>
-        {a.facts.map((f) => {
-          const Icon = FACT_ICONS[f.id]
-          return (
-            <div key={f.id} className={styles.fact}>
-              <dt className={styles.label}>
-                {Icon && <Icon size={14} strokeWidth={2.2} aria-hidden className={styles.icon} />}
-                {f.label}
-              </dt>
-              <dd className={styles.value}>{f.value}</dd>
-            </div>
-          )
-        })}
-      </dl>
+        <dl className={styles.spec} aria-label={a.factsLabel}>
+          {a.facts.map((f) => {
+            const Icon = FACT_ICONS[f.id]
+            return (
+              <div key={f.id} className={styles.row}>
+                <dt className={styles.label}>
+                  {Icon && <Icon size={14} strokeWidth={2} aria-hidden className={styles.icon} />}
+                  {f.label}
+                </dt>
+                <dd className={styles.value}>{f.value}</dd>
+              </div>
+            )
+          })}
+        </dl>
+      </div>
     </Section>
   )
 }
