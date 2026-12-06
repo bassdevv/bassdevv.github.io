@@ -323,11 +323,11 @@ export function Pet({ active }: { active: SectionId }) {
   const onClick = (e: ReactMouseEvent) => {
     if (e.detail > 0 && !isOnFigure(e.clientX, e.clientY)) return
     const now = performance.now()
-    const rapid = now - lastClick.current < TICKLE_GAP && LOOKING.includes(pose)
+    const rapid = now - lastClick.current < TICKLE_GAP
     lastClick.current = now
     window.clearTimeout(lineTimer.current)
     const figure = figureRef.current
-    if (rapid) {
+    const tickle = () => {
       figure?.animate(
         [
           { transform: 'none' },
@@ -354,6 +354,18 @@ export function Pet({ active }: { active: SectionId }) {
         }),
       )
       laughTimer.current = window.setTimeout(() => setLaughing(0), LAUGH_MS)
+    }
+    if (rapid) {
+      window.clearTimeout(laughTimer.current)
+      window.clearTimeout(pendingTimer.current)
+      sleeping.current = false
+      if (LOOKING.includes(poseRef.current) && LOOKING.includes(pose)) {
+        tickle()
+        return
+      }
+      const stand = SITTING.includes(pose) ? POSTURE_MS : 0
+      apply('idle')
+      laughTimer.current = window.setTimeout(tickle, stand)
       return
     }
     figure?.animate(
