@@ -56,6 +56,23 @@ export const en: Dictionary = {
       { id: 'now', label: 'Now', value: 'Freelance and collaborations' },
     ],
   },
+  education: {
+    kicker: 'Professional degree',
+    degreeBefore: '',
+    degreeMark: 'Computer and Informatics',
+    degreeAfter: 'Engineering',
+    school: 'Universidad Andrés Bello',
+    timelineLabel: 'Years of study, from 2020 to 2024',
+    status: 'Graduated',
+    badgesTitle: 'Badges earned',
+    verify: 'verify on Credly',
+    prev: 'Previous badges',
+    next: 'Next badges',
+    viewOnCredly: 'View on Credly',
+    diplomaAlt: 'My Computer and Informatics Engineering diploma',
+    viewDiploma: 'View diploma full size',
+    close: 'Close',
+  },
   stack: {
     filterLabel: 'Filter technologies',
     filters: {

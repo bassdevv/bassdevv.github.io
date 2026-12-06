@@ -54,6 +54,23 @@ export const es = {
       { id: 'now', label: 'Ahora', value: 'Freelance y colaboraciones' },
     ],
   },
+  education: {
+    kicker: 'Título profesional',
+    degreeBefore: 'Ingeniería en',
+    degreeMark: 'Computación e Informática',
+    degreeAfter: '',
+    school: 'Universidad Andrés Bello',
+    timelineLabel: 'Años de estudio, de 2020 a 2024',
+    status: 'Titulado',
+    badgesTitle: 'Insignias obtenidas',
+    verify: 'verificar en Credly',
+    prev: 'Insignias anteriores',
+    next: 'Insignias siguientes',
+    viewOnCredly: 'Ver en Credly',
+    diplomaAlt: 'Mi diploma de Ingeniero en Computación e Informática',
+    viewDiploma: 'Ver diploma en grande',
+    close: 'Cerrar',
+  },
   stack: {
     filterLabel: 'Filtrar tecnologías',
     filters: {
