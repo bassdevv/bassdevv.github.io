@@ -37,10 +37,12 @@
 }
 
 .label {
+  position: relative;
   flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: transform 0.4s var(--ease-out);
 }
 
 .link:hover {
@@ -49,10 +51,6 @@
 
 .link:hover .label {
   transform: translateX(2px);
-}
-
-.label {
-  transition: transform 0.4s var(--ease-out);
 }
 
 .active {
