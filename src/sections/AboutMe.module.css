@@ -14,11 +14,80 @@
 }
 
 .mark {
+  --glow: 0 0 0.03em var(--accent), 0 0 0.18em color-mix(in srgb, var(--accent) 35%, transparent);
+  --unlit: color-mix(in srgb, var(--accent) 40%, transparent);
   font-size: 1.1em;
   line-height: 0.9;
   letter-spacing: -0.02em;
   color: var(--accent);
+  text-shadow: var(--glow);
   white-space: nowrap;
+  animation: neon 7s linear infinite;
+}
+
+:global([data-theme='dark']) .mark {
+  --glow: 0 0 0.03em var(--accent), 0 0 0.22em color-mix(in srgb, var(--accent) 60%, transparent),
+    0 0 0.6em color-mix(in srgb, var(--accent) 30%, transparent);
+  --unlit: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.broken {
+  animation: neon-broken 3.3s linear infinite;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes neon {
+  0%,
+  70%,
+  72.5%,
+  74%,
+  100% {
+    color: var(--accent);
+    text-shadow: var(--glow);
+  }
+
+  71%,
+  73%,
+  73.5% {
+    color: var(--unlit);
+    text-shadow: none;
+  }
+}
+
+@keyframes neon-broken {
+  0%,
+  12%,
+  14%,
+  48%,
+  80%,
+  83%,
+  100% {
+    opacity: 1;
+  }
+
+  11%,
+  13%,
+  18%,
+  44%,
+  81%,
+  82% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .broken {
+    animation: none;
+  }
 }
 
 .split {

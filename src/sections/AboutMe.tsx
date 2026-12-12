@@ -12,12 +12,21 @@ const FACT_ICONS: Record<string, LucideIcon> = {
 export function AboutMe() {
   const { t } = useI18n()
   const a = t.about
+  const mark = a.leadMark
+  const broken = Math.max(1, mark.length - 4)
 
   return (
     <Section id="about" hero>
       <p className={styles.lead}>
         {a.lead} <span className={styles.leadMuted}>{a.leadMuted}</span>{' '}
-        <em className={styles.mark}>{a.leadMark}</em>
+        <em className={styles.mark}>
+          <span className={styles.srOnly}>{mark}</span>
+          <span aria-hidden>
+            {mark.slice(0, broken)}
+            <span className={styles.broken}>{mark[broken]}</span>
+            {mark.slice(broken + 1)}
+          </span>
+        </em>
       </p>
 
       <div className={styles.split}>

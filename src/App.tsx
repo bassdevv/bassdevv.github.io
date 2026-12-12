@@ -1,3 +1,4 @@
+import { CursorGrid } from './components/cursor-grid/CursorGrid'
 import { Footer } from './components/layout/Footer'
 import { TopBar } from './components/layout/TopBar'
 import { BottomNav } from './components/nav/BottomNav'
@@ -43,6 +44,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        <CursorGrid />
       </div>
       <Pet active={active} />
       <BottomNav active={active} />
