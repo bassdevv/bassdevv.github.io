@@ -1,4 +1,4 @@
-import { SECTION_IDS, type SectionDef } from '../../config/sections'
+import { SECTION_IDS, sectionHref, type SectionDef } from '../../config/sections'
 import { useScramble } from '../../hooks/useScramble'
 import { useI18n } from '../../i18n/useI18n'
 import styles from './NavLink.module.css'
@@ -17,7 +17,7 @@ export function NavLink({ section, active }: Props) {
 
   return (
     <a
-      href={`#${section.id}`}
+      href={sectionHref(section.id)}
       className={`${styles.link} ${active ? styles.active : ''}`}
       aria-current={active ? 'location' : undefined}
       aria-label={label}

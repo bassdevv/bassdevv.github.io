@@ -1,7 +1,7 @@
 export const es = {
-  title: 'bassdevv — Portafolio',
+  title: 'Bastián Pérez — Portafolio',
   brand: {
-    name: 'bassdevv',
+    name: 'Bastián Pérez',
     tagline: 'Desarrollador de software',
   },
   sections: {
@@ -30,7 +30,7 @@ export const es = {
     settings: 'Configuración',
     langLabel: 'Idioma',
     themeLabel: 'Tema',
-    petLabel: 'Bassdevv',
+    petLabel: 'Bastián',
     petOn: 'Mostrar pet',
     petOff: 'Ocultar pet',
     toDark: 'Activar modo oscuro',
@@ -114,9 +114,61 @@ export const es = {
       wordpress: 'Gestor de contenidos: lo uso para crear sitios simples y tiendas e‑commerce.',
     } as Record<string, string>,
   },
+  services: {
+    listLabel: 'Servicios que ofrezco',
+    items: [
+      {
+        id: 'web',
+        name: 'Desarrollo web full stack',
+        description:
+          'Sitios corporativos, tiendas e‑commerce, sistemas a medida con login y panel de administración, y sitios con mapas.',
+      },
+      {
+        id: 'mobile',
+        name: 'Apps móviles',
+        description: 'Una sola app para Android e iOS, que funciona sin conexión y se conecta a su propio backend.',
+      },
+      {
+        id: 'api',
+        name: 'APIs e integración de datos',
+        description: 'APIs REST para sitios y apps, conexión entre sistemas y unificación de datos de distintas fuentes.',
+      },
+      {
+        id: 'automation',
+        name: 'Automatización y web scraping',
+        description: 'Scripts que hacen solas las tareas repetitivas, extraen datos de sitios web y generan reportes.',
+      },
+      {
+        id: 'gis',
+        name: 'Sistemas GIS',
+        description: 'Mapas interactivos para visualizar datos geográficos en la web.',
+      },
+      {
+        id: 'database',
+        name: 'Bases de datos',
+        description: 'Diseño de bases de datos relacionales y NoSQL, y optimización de consultas lentas.',
+      },
+      {
+        id: 'architecture',
+        name: 'Diseño y arquitectura',
+        description: 'Planificación de la estructura del sistema antes de programar.',
+      },
+      {
+        id: 'deploy',
+        name: 'Despliegue y producción',
+        description: 'Puesta en producción en servidores o en la nube, y configuración de dominio y hosting.',
+      },
+      {
+        id: 'backups',
+        name: 'Respaldos y migraciones',
+        description:
+          'Respaldos automáticos, restauración de datos cuando algo falla, migraciones entre servidores y monitoreo del sistema en producción.',
+      },
+    ],
+  },
   pet: {
-    label: 'Bassdevv, haz clic para que te diga algo',
-    hello: '¡Hola! Soy Bassdevv. 😁',
+    label: 'Bastián, haz clic para que te diga algo',
+    hello: '¡Hola! Soy Bastián. 😁',
     lines: [
       'Revisa mi tech stack. 👀',
       '¿Tienes un proyecto? Escríbeme. 📩',

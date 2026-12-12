@@ -1,4 +1,5 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { sectionHref } from '../../config/sections'
 import { SITE } from '../../config/site'
 import { useI18n } from '../../i18n/useI18n'
 import styles from './Footer.module.css'
@@ -15,7 +16,7 @@ export function Footer() {
           <p className={styles.headline}>
             {t.footer.headline} <em className={styles.mark}>{t.footer.headlineMark}</em>
           </p>
-          <a href="#contact" className={styles.cta}>
+          <a href={sectionHref('contact')} className={styles.cta}>
             {t.footer.cta}
             <ArrowUpRight size={16} aria-hidden />
           </a>
@@ -25,13 +26,13 @@ export function Footer() {
 
       <div className={styles.bottom}>
         <span>
-          © {year} {SITE.user}
+          © {year} {t.brand.name}
         </span>
         <span className={styles.built}>
           {t.footer.built} <code>React + Vite</code>
         </span>
         <span className={styles.version}>{SITE.version}</span>
-        <a href="#about" className={styles.topLink}>
+        <a href="/" className={styles.topLink}>
           <ArrowUp size={14} aria-hidden />
           {t.footer.top}
         </a>

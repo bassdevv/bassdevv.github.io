@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { GROUPS, SECTION_MAP, type SectionId } from '../../config/sections'
+import { GROUPS, SECTION_MAP, sectionHref, type SectionId } from '../../config/sections'
 import { useI18n } from '../../i18n/useI18n'
 import styles from './BottomNav.module.css'
 
@@ -21,7 +21,7 @@ export function BottomNav({ active }: { active: SectionId }) {
         return (
           <a
             key={g.id}
-            href={`#${g.sections[0]}`}
+            href={sectionHref(g.sections[0])}
             className={`${styles.item} ${isActive ? styles.active : ''}`}
             aria-current={isActive ? 'location' : undefined}
           >

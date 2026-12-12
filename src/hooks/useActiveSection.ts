@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react'
+import { SECTION_IDS, sectionFromUrl, sectionHref, type SectionId } from '../config/sections'
 
-export function useActiveSection<T extends string>(ids: readonly T[]): T {
-  const [active, setActive] = useState<T>(() => {
-    const hash = location.hash.slice(1) as T
-    return ids.includes(hash) ? hash : ids[0]
-  })
+export function useActiveSection(): SectionId {
+  const [active, setActive] = useState<SectionId>(() => sectionFromUrl(new URL(location.href)) ?? SECTION_IDS[0])
 
   useEffect(() => {
-    const hash = location.hash.slice(1) as T
-    if (ids.includes(hash)) {
-      document.getElementById(hash)?.scrollIntoView({ behavior: 'instant' })
+    const initial = sectionFromUrl(new URL(location.href))
+    if (initial) {
+      document.getElementById(initial)?.scrollIntoView({ behavior: 'instant' })
     }
 
     const observer = new IntersectionObserver(
@@ -17,27 +15,27 @@ export function useActiveSection<T extends string>(ids: readonly T[]): T {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
           const el = entry.target as HTMLElement
-          setActive((el.dataset.spy ?? el.id) as T)
+          setActive((el.dataset.spy ?? el.id) as SectionId)
         }
       },
       { rootMargin: '-45% 0px -50% 0px' },
     )
 
-    for (const id of ids) {
+    for (const id of SECTION_IDS) {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     }
     document.querySelectorAll('[data-spy]').forEach((el) => observer.observe(el))
 
     return () => observer.disconnect()
-  }, [ids])
+  }, [])
 
   useEffect(() => {
-    if (!location.hash && active === ids[0]) return
-    if (location.hash.slice(1) !== active) {
-      history.replaceState(null, '', `#${active}`)
+    const href = sectionHref(active)
+    if (location.pathname !== href || location.hash) {
+      history.replaceState(null, '', href)
     }
-  }, [active, ids])
+  }, [active])
 
   return active
 }

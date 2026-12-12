@@ -59,6 +59,17 @@ export const SECTION_MAP = Object.fromEntries(
   SECTIONS.map((s) => [s.id, s]),
 ) as Record<SectionId, SectionDef>
 
+export const sectionHref = (id: SectionId) => (id === SECTIONS[0].id ? '/' : `/${SECTION_MAP[id].slug}/`)
+
+export function sectionFromUrl(url: URL): SectionId | undefined {
+  const hash = url.hash.slice(1)
+  const byHash = SECTIONS.find((s) => s.id === hash)
+  if (byHash) return byHash.id
+  const slug = url.pathname.replace(/^\/+|\/+$/g, '')
+  if (!slug) return SECTIONS[0].id
+  return SECTIONS.find((s) => s.slug === slug)?.id
+}
+
 const groupIcons: Record<GroupId, LucideIcon> = {
   profile: IdCard,
   path: Route,

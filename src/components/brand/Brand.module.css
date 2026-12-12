@@ -58,11 +58,6 @@
   white-space: nowrap;
 }
 
-.punct {
-  color: var(--muted);
-  font-weight: 400;
-}
-
 .accent {
   color: var(--accent);
 }
