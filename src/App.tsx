@@ -5,8 +5,8 @@ import { BottomNav } from './components/nav/BottomNav'
 import { Pet } from './components/pet/Pet'
 import { Sidebar } from './components/nav/Sidebar'
 import { SubNav } from './components/nav/SubNav'
-import { SECTION_IDS } from './config/sections'
 import { useActiveSection } from './hooks/useActiveSection'
+import { useSectionLinks } from './hooks/useSectionLinks'
 import { useI18n } from './i18n/useI18n'
 import { AboutMe } from './sections/AboutMe'
 import { Contact } from './sections/Contact'
@@ -21,7 +21,8 @@ import styles from './App.module.css'
 
 export default function App() {
   const { t } = useI18n()
-  const active = useActiveSection(SECTION_IDS)
+  const active = useActiveSection()
+  useSectionLinks()
 
   return (
     <>

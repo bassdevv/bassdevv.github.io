@@ -1,4 +1,4 @@
-import { GROUPS, SECTION_MAP, type SectionId } from '../../config/sections'
+import { GROUPS, SECTION_MAP, sectionHref, type SectionId } from '../../config/sections'
 import { useI18n } from '../../i18n/useI18n'
 import { BrandLink } from '../brand/Brand'
 import { SettingsMenu } from '../controls/SettingsMenu'
@@ -28,7 +28,7 @@ export function SubNav({ active }: { active: SectionId }) {
               return (
                 <li key={id}>
                   <a
-                    href={`#${id}`}
+                    href={sectionHref(id)}
                     className={`${styles.pill} ${isActive ? styles.active : ''}`}
                     aria-current={isActive ? 'location' : undefined}
                   >

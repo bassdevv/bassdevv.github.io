@@ -28,7 +28,7 @@ export function BrandLink({
 }) {
   const { t } = useI18n()
   return (
-    <a href="#about" className={[styles.link, className].filter(Boolean).join(' ')} aria-label={t.brand.name}>
+    <a href="/" className={[styles.link, className].filter(Boolean).join(' ')} aria-label={t.brand.name}>
       <span className={styles.mark} aria-hidden>
         <BpMark />
       </span>

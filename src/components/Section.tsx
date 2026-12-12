@@ -1,6 +1,6 @@
 import { ArrowDown } from 'lucide-react'
 import { useEffect, useRef, type ReactNode } from 'react'
-import { SECTION_IDS, SECTION_MAP, type SectionId } from '../config/sections'
+import { SECTION_IDS, SECTION_MAP, sectionHref, type SectionId } from '../config/sections'
 import { useInView } from '../hooks/useInView'
 import { useI18n } from '../i18n/useI18n'
 import styles from './Section.module.css'
@@ -133,7 +133,7 @@ export function Section({ id, hero = false, children }: Props) {
       </div>
 
       {hero && (
-        <a href="#education" className={styles.scroll}>
+        <a href={sectionHref('education')} className={styles.scroll}>
           <ArrowDown size={14} aria-hidden />
           {t.ui.scroll}
         </a>
