@@ -25,7 +25,7 @@ export function Footer() {
 
       <div className={styles.bottom}>
         <span>
-          © {year} {SITE.user}
+          © {year} {t.brand.name}
         </span>
         <span className={styles.built}>
           {t.footer.built} <code>React + Vite</code>

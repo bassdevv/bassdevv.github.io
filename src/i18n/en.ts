@@ -1,9 +1,9 @@
 import type { Dictionary } from './es'
 
 export const en: Dictionary = {
-  title: 'bassdevv — Portfolio',
+  title: 'Bastián Pérez — Portfolio',
   brand: {
-    name: 'bassdevv',
+    name: 'Bastián Pérez',
     tagline: 'Software developer',
   },
   sections: {
@@ -32,7 +32,7 @@ export const en: Dictionary = {
     settings: 'Settings',
     langLabel: 'Language',
     themeLabel: 'Theme',
-    petLabel: 'Bassdevv',
+    petLabel: 'Bastián',
     petOn: 'Show pet',
     petOff: 'Hide pet',
     toDark: 'Switch to dark mode',
@@ -117,8 +117,8 @@ export const en: Dictionary = {
     } as Record<string, string>,
   },
   pet: {
-    label: 'Bassdevv, click to hear something',
-    hello: "Hi! I'm Bassdevv. 😁",
+    label: 'Bastián, click to hear something',
+    hello: "Hi! I'm Bastián. 😁",
     lines: [
       'Check out my tech stack. 👀',
       'Got a project? Write to me. 📩',

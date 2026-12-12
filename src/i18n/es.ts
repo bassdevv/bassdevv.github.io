@@ -1,7 +1,7 @@
 export const es = {
-  title: 'bassdevv — Portafolio',
+  title: 'Bastián Pérez — Portafolio',
   brand: {
-    name: 'bassdevv',
+    name: 'Bastián Pérez',
     tagline: 'Desarrollador de software',
   },
   sections: {
@@ -30,7 +30,7 @@ export const es = {
     settings: 'Configuración',
     langLabel: 'Idioma',
     themeLabel: 'Tema',
-    petLabel: 'Bassdevv',
+    petLabel: 'Bastián',
     petOn: 'Mostrar pet',
     petOff: 'Ocultar pet',
     toDark: 'Activar modo oscuro',
@@ -115,8 +115,8 @@ export const es = {
     } as Record<string, string>,
   },
   pet: {
-    label: 'Bassdevv, haz clic para que te diga algo',
-    hello: '¡Hola! Soy Bassdevv. 😁',
+    label: 'Bastián, haz clic para que te diga algo',
+    hello: '¡Hola! Soy Bastián. 😁',
     lines: [
       'Revisa mi tech stack. 👀',
       '¿Tienes un proyecto? Escríbeme. 📩',
