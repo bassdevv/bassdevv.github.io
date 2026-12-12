@@ -116,6 +116,58 @@ export const en: Dictionary = {
       wordpress: 'Content management: I use it to build simple sites and e‑commerce stores.',
     } as Record<string, string>,
   },
+  services: {
+    listLabel: 'Services I offer',
+    items: [
+      {
+        id: 'web',
+        name: 'Full stack web development',
+        description:
+          'Business websites, e‑commerce stores, custom systems with login and an admin panel, and map‑based sites.',
+      },
+      {
+        id: 'mobile',
+        name: 'Mobile apps',
+        description: 'A single app for Android and iOS that works offline and connects to its own backend.',
+      },
+      {
+        id: 'api',
+        name: 'APIs and data integration',
+        description: 'REST APIs for websites and apps, connecting systems and unifying data from different sources.',
+      },
+      {
+        id: 'automation',
+        name: 'Automation and web scraping',
+        description: 'Scripts that handle repetitive tasks on their own, extract data from websites and generate reports.',
+      },
+      {
+        id: 'gis',
+        name: 'GIS systems',
+        description: 'Interactive maps to visualize geographic data on the web.',
+      },
+      {
+        id: 'database',
+        name: 'Databases',
+        description: 'Designing relational and NoSQL databases, and optimizing slow queries.',
+      },
+      {
+        id: 'architecture',
+        name: 'Design and architecture',
+        description: 'Planning the structure of the system before coding.',
+      },
+      {
+        id: 'deploy',
+        name: 'Deployment and production',
+        description: 'Deploying to production on servers or in the cloud, and setting up domain and hosting.',
+      },
+      {
+        id: 'backups',
+        name: 'Backups and migrations',
+        description:
+          'Automated backups, restoring data when something fails, migrations between servers and monitoring the system in production.',
+      },
+    ],
+  },
   pet: {
     label: 'Bastián, click to hear something',
     hello: "Hi! I'm Bastián. 😁",
