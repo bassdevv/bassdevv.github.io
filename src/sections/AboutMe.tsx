@@ -1,13 +1,17 @@
-import { Briefcase, GraduationCap, User, type LucideIcon } from 'lucide-react'
 import { Section } from '../components/Section'
 import { useI18n } from '../i18n/useI18n'
 import styles from './AboutMe.module.css'
 
-const FACT_ICONS: Record<string, LucideIcon> = {
-  name: User,
-  degree: GraduationCap,
-  now: Briefcase,
-}
+const highlight = (text: string) =>
+  text.split(/\*([^*]+)\*/).map((part, i) =>
+    i % 2 ? (
+      <em key={i} className={styles.highlight}>
+        {part}
+      </em>
+    ) : (
+      part
+    ),
+  )
 
 export function AboutMe() {
   const { t } = useI18n()
@@ -29,23 +33,15 @@ export function AboutMe() {
         </em>
       </p>
 
-      <div className={styles.split}>
-        <p className={styles.bio}>{a.bio}</p>
-
-        <dl className={styles.spec} aria-label={a.factsLabel}>
-          {a.facts.map((f) => {
-            const Icon = FACT_ICONS[f.id]
-            return (
-              <div key={f.id} className={styles.row}>
-                <dt className={styles.label}>
-                  {Icon && <Icon size={14} strokeWidth={2} aria-hidden className={styles.icon} />}
-                  {f.label}
-                </dt>
-                <dd className={styles.value}>{f.value}</dd>
-              </div>
-            )
-          })}
-        </dl>
+      <div className={styles.story}>
+        {a.bio.map((paragraph) => (
+          <p key={paragraph} className={styles.bio}>
+            {highlight(paragraph)}
+          </p>
+        ))}
+        <blockquote className={styles.quote}>
+          <p>{a.quote}</p>
+        </blockquote>
       </div>
     </Section>
   )
