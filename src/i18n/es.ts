@@ -119,50 +119,79 @@ export const es = {
     items: [
       {
         id: 'web',
-        name: 'Desarrollo web full stack',
-        description:
-          'Sitios corporativos, tiendas e‑commerce, sistemas a medida con login y panel de administración, y sitios con mapas.',
+        name: 'Desarrollo web',
+        points: [
+          'Landing pages y sitios corporativos',
+          'Tiendas online y catálogos',
+          'Sistemas web a medida',
+          'Mapas interactivos',
+        ],
       },
       {
         id: 'mobile',
         name: 'Apps móviles',
-        description: 'Una sola app para Android e iOS, que funciona sin conexión y se conecta a su propio backend.',
+        points: [
+          'Apps multiplataforma para Android e iOS',
+          'Versiones móviles de sitios y sistemas existentes',
+        ],
+      },
+      {
+        id: 'desktop',
+        name: 'Software de escritorio',
+        points: [
+          'Aplicaciones de escritorio multiplataforma',
+          'Sistemas de gestión',
+          'Herramientas a medida',
+        ],
       },
       {
         id: 'api',
         name: 'APIs e integración de datos',
-        description: 'APIs REST para sitios y apps, conexión entre sistemas y unificación de datos de distintas fuentes.',
+        points: [
+          'APIs REST a medida',
+          'Conexión entre sistemas',
+          'Integración con servicios externos',
+          'Unificación de datos de distintas fuentes',
+        ],
       },
       {
         id: 'automation',
         name: 'Automatización y web scraping',
-        description: 'Scripts que hacen solas las tareas repetitivas, extraen datos de sitios web y generan reportes.',
-      },
-      {
-        id: 'gis',
-        name: 'Sistemas GIS',
-        description: 'Mapas interactivos para visualizar datos geográficos en la web.',
+        points: [
+          'Automatización de tareas repetitivas',
+          'Extracción de datos desde sitios web',
+          'Generación automática de reportes',
+        ],
       },
       {
         id: 'database',
         name: 'Bases de datos',
-        description: 'Diseño de bases de datos relacionales y NoSQL, y optimización de consultas lentas.',
-      },
-      {
-        id: 'architecture',
-        name: 'Diseño y arquitectura',
-        description: 'Planificación de la estructura del sistema antes de programar.',
+        points: [
+          'Diseño de bases de datos relacionales y NoSQL',
+          'Optimización de consultas',
+          'Limpieza y reestructuración de datos',
+          'Migración de planillas Excel a bases de datos',
+        ],
       },
       {
         id: 'deploy',
         name: 'Despliegue y producción',
-        description: 'Puesta en producción en servidores o en la nube, y configuración de dominio y hosting.',
+        points: [
+          'Despliegue en hosting, VPS y nube',
+          'Configuración de dominio, correos y SSL',
+          'Despliegue automático (CI/CD)',
+          'Migración a la nube',
+          'Publicación en Google Play y App Store',
+        ],
       },
       {
         id: 'backups',
         name: 'Respaldos y migraciones',
-        description:
-          'Respaldos automáticos, restauración de datos cuando algo falla, migraciones entre servidores y monitoreo del sistema en producción.',
+        points: [
+          'Respaldos automáticos',
+          'Restauración de datos',
+          'Migración de datos entre sistemas y versiones',
+        ],
       },
     ],
   },

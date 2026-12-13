@@ -121,50 +121,79 @@ export const en: Dictionary = {
     items: [
       {
         id: 'web',
-        name: 'Full stack web development',
-        description:
-          'Business websites, e‑commerce stores, custom systems with login and an admin panel, and map‑based sites.',
+        name: 'Web development',
+        points: [
+          'Landing pages and business websites',
+          'Online stores and catalogs',
+          'Custom web systems',
+          'Interactive maps',
+        ],
       },
       {
         id: 'mobile',
         name: 'Mobile apps',
-        description: 'A single app for Android and iOS that works offline and connects to its own backend.',
+        points: [
+          'Cross-platform apps for Android and iOS',
+          'Mobile versions of existing websites and systems',
+        ],
+      },
+      {
+        id: 'desktop',
+        name: 'Desktop software',
+        points: [
+          'Cross-platform desktop applications',
+          'Management systems',
+          'Custom tools',
+        ],
       },
       {
         id: 'api',
         name: 'APIs and data integration',
-        description: 'REST APIs for websites and apps, connecting systems and unifying data from different sources.',
+        points: [
+          'Custom REST APIs',
+          'Connecting systems',
+          'Integration with external services',
+          'Unifying data from different sources',
+        ],
       },
       {
         id: 'automation',
         name: 'Automation and web scraping',
-        description: 'Scripts that handle repetitive tasks on their own, extract data from websites and generate reports.',
-      },
-      {
-        id: 'gis',
-        name: 'GIS systems',
-        description: 'Interactive maps to visualize geographic data on the web.',
+        points: [
+          'Automating repetitive tasks',
+          'Extracting data from websites',
+          'Automated report generation',
+        ],
       },
       {
         id: 'database',
         name: 'Databases',
-        description: 'Designing relational and NoSQL databases, and optimizing slow queries.',
-      },
-      {
-        id: 'architecture',
-        name: 'Design and architecture',
-        description: 'Planning the structure of the system before coding.',
+        points: [
+          'Relational and NoSQL database design',
+          'Query optimization',
+          'Data cleanup and restructuring',
+          'Migrating Excel spreadsheets to databases',
+        ],
       },
       {
         id: 'deploy',
         name: 'Deployment and production',
-        description: 'Deploying to production on servers or in the cloud, and setting up domain and hosting.',
+        points: [
+          'Deploying to shared hosting, VPS and the cloud',
+          'Domain, email and SSL setup',
+          'Automated deployment (CI/CD)',
+          'Cloud migration',
+          'Publishing on Google Play and the App Store',
+        ],
       },
       {
         id: 'backups',
         name: 'Backups and migrations',
-        description:
-          'Automated backups, restoring data when something fails, migrations between servers and monitoring the system in production.',
+        points: [
+          'Automated backups',
+          'Data restoration',
+          'Data migration between systems and versions',
+        ],
       },
     ],
   },

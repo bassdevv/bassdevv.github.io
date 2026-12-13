@@ -59,7 +59,8 @@
 }
 
 .chevron,
-.fold {
+.fold,
+.tabIcon {
   display: none;
 }
 
@@ -67,21 +68,34 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 0.9rem;
+  --icon: clamp(8rem, 14vw, 10.5rem);
   min-height: 22rem;
   padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  padding-bottom: calc(var(--icon) + 1rem);
   overflow: hidden;
-  animation: panel-in 0.5s var(--ease-out);
+}
+
+.panelBody {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+  mask-size: 100% 250%;
+  mask-repeat: no-repeat;
+  animation: unroll 0.7s var(--ease-out) both;
 }
 
 .panelIcon {
   position: absolute;
-  top: clamp(1.25rem, 3vw, 2.25rem);
-  right: clamp(1.25rem, 3vw, 2.25rem);
-  width: clamp(6rem, 13vw, 9.5rem);
-  height: auto;
-  color: var(--accent);
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: var(--icon);
+  height: var(--icon);
+  color: color-mix(in srgb, var(--faint) 30%, var(--bg));
+  pointer-events: none;
 }
 
 .panelName {
@@ -94,17 +108,36 @@
   color: var(--accent-ink);
 }
 
-.panelText {
+.points {
+  display: grid;
+  gap: 0.5rem;
   max-width: 30em;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--muted);
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
-@keyframes panel-in {
+.points li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.points li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+@keyframes unroll {
   from {
-    opacity: 0;
-    transform: translateY(0.75rem);
+    mask-position: 0 100%;
+  }
+  to {
+    mask-position: 0 0;
   }
 }
 
@@ -136,6 +169,23 @@
     color: var(--accent-ink);
   }
 
+  .tabLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tabIcon {
+    display: block;
+    flex: none;
+    color: var(--faint);
+    transition: color 0.3s var(--ease);
+  }
+
+  .tab[aria-expanded='true'] .tabIcon {
+    color: var(--accent);
+  }
+
   .chevron {
     display: block;
     flex: none;
@@ -159,27 +209,17 @@
   }
 
   .foldInner {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
     min-height: 0;
     overflow: hidden;
-    padding-inline: 0.25rem;
+    padding-inline: calc(0.25rem + 22px + 0.75rem) 0.25rem;
   }
 
   .fold[data-open] .foldInner {
     padding-bottom: 1.25rem;
   }
 
-  .foldIcon {
-    flex: none;
-    color: var(--accent);
-  }
-
-  .foldText {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--muted);
+  .foldInner .points {
+    margin-top: 0;
   }
 
   .panel {
@@ -188,7 +228,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel {
+  .panelBody {
     animation: none;
   }
 
