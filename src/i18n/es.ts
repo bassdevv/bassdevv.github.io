@@ -45,13 +45,11 @@ export const es = {
     lead: 'Construyo software,',
     leadMuted: 'desde entender el problema hasta dejarlo',
     leadMark: 'funcionando.',
-    bio: 'Me gusta crear. Trabajo como freelance, principalmente en sitios web, y colaboro en otros proyectos. Elijo las herramientas según lo que pide cada problema y cuido que el resultado se vea bien, funcione bien y sea fácil de mantener.',
-    factsLabel: 'Datos',
-    facts: [
-      { id: 'name', label: 'Nombre', value: 'Bastián Pérez Gallardo' },
-      { id: 'degree', label: 'Título', value: 'Ingeniero en Computación e Informática' },
-      { id: 'now', label: 'Ahora', value: 'Freelance y colaboraciones' },
+    bio: [
+      'Mi nombre es *Bastián Pérez Gallardo*, soy *Ingeniero en Computación e Informática* y trabajo desde Santiago, Chile. Me gusta *crear*: entender lo que se necesita y planificar antes de escribir código. Trabajo como *freelance*, principalmente en sitios web, y también colaboro con otros equipos.',
+      'Me muevo por todo el ciclo, desde los requerimientos hasta producción, eligiendo las herramientas según lo que pide cada caso. Cuido que el resultado *se vea bien, funcione bien y sea fácil de mantener*.',
     ],
+    quote: 'Cada proyecto me deja algo nuevo; la constancia hace el resto.',
   },
   education: {
     kicker: 'Título profesional',
@@ -59,7 +57,7 @@ export const es = {
     degreeMark: 'Computación e Informática',
     degreeAfter: '',
     school: 'Universidad Andrés Bello',
-    timelineLabel: 'Años de estudio, de 2020 a 2024',
+    timelineLabel: 'Años de estudio, de 2020 a 2023',
     status: 'Titulado',
     badgesTitle: 'Insignias obtenidas',
     verify: 'verificar en Credly',
@@ -191,6 +189,191 @@ export const es = {
           'Restauración de datos',
           'Migración de datos entre sistemas y versiones',
         ],
+      },
+    ],
+  },
+  process: {
+    listLabel: 'Fases del ciclo de vida del software',
+    phaseLabel: 'Fase',
+    activities: 'Actividades',
+    deliverables: 'Entregables',
+    loop: 'Cada mejora vuelve a planificación',
+    practicesTitle: 'Buenas prácticas',
+    practices: [
+      {
+        id: 'clean',
+        title: 'Código limpio',
+        text: 'Principios SOLID, DRY y KISS, nombres descriptivos y funciones con una sola responsabilidad.',
+      },
+      {
+        id: 'architecture',
+        title: 'Arquitectura limpia',
+        text: 'Inversión de dependencias y separación por capas para un código desacoplado y testeable.',
+      },
+      {
+        id: 'git',
+        title: 'Control de versiones',
+        text: 'Git con ramas y pull requests para cada cambio, con un historial ordenado y trazable.',
+      },
+      {
+        id: 'ci',
+        title: 'Integración continua',
+        text: 'Pipelines en GitHub Actions que ejecutan build, lint y tests en cada push.',
+      },
+      {
+        id: 'responsive',
+        title: 'Diseño responsive',
+        text: 'Interfaces que se adaptan a cualquier tamaño de pantalla, desde el celular hasta el escritorio.',
+      },
+      {
+        id: 'a11y',
+        title: 'Accesibilidad',
+        text: 'Sitios que todas las personas puedan usar, incluidas quienes navegan con teclado o lector de pantalla, cuando se requiere.',
+      },
+      {
+        id: 'security',
+        title: 'Seguridad',
+        text: 'Validación de entradas en cliente y servidor, variables de entorno para credenciales y HTTPS.',
+      },
+      {
+        id: 'performance',
+        title: 'Rendimiento y SEO',
+        text: 'Carga optimizada, imágenes livianas y metadatos para que los buscadores indexen bien cada página.',
+      },
+    ],
+    prev: 'Fase anterior',
+    next: 'Fase siguiente',
+    phases: [
+      {
+        id: 'plan',
+        name: 'Planificación',
+        activities: [
+          'Objetivo y alcance del proyecto',
+          'Priorización de funcionalidades',
+          'Estimación de tiempos',
+          'Identificación de riesgos',
+        ],
+        deliverables: ['Plan del proyecto'],
+        details: {
+          'Objetivo y alcance del proyecto':
+            'Definir qué se va a construir, para qué sirve y qué queda fuera de esta etapa, para que el proyecto no crezca sin control a mitad de camino.',
+          'Priorización de funcionalidades':
+            'Ordenar las funcionalidades según su importancia, para que lo esencial esté listo primero y lo deseable se sume después sin arriesgar la entrega.',
+          'Estimación de tiempos':
+            'Calcular cuánto toma cada parte del trabajo para armar un calendario realista y saber con anticipación cuándo estará listo cada avance.',
+          'Identificación de riesgos':
+            'Anticipar lo que podría retrasar o complicar el proyecto, como depender de servicios externos o de contenido pendiente, y definir cómo manejarlo.',
+          'Plan del proyecto':
+            'Documento que reúne objetivo, alcance, prioridades, tiempos y riesgos, y que sirve de guía durante todo el desarrollo.',
+        } as Record<string, string>,
+      },
+      {
+        id: 'requirements',
+        name: 'Análisis de requerimientos',
+        activities: [
+          'Levantamiento de requerimientos',
+          'Validación de requerimientos',
+        ],
+        deliverables: ['Especificación de requerimientos (SRS)'],
+        details: {
+          'Levantamiento de requerimientos':
+            'Detallar qué debe hacer el sistema, funcionalidad por funcionalidad, a partir del alcance definido.',
+          'Validación de requerimientos':
+            'Una revisión conjunta de lo escrito, para confirmar que es lo que realmente se necesita antes de pasar al diseño.',
+          'Especificación de requerimientos (SRS)':
+            'Documento con los requerimientos funcionales y no funcionales, acordado por ambas partes antes de diseñar.',
+        } as Record<string, string>,
+      },
+      {
+        id: 'design',
+        name: 'Diseño',
+        activities: [
+          'Modelado de datos',
+          'Diseño de arquitectura',
+          'Prototipo de interfaz',
+        ],
+        deliverables: ['Documento de diseño de software (SDD)'],
+        details: {
+          'Modelado de datos': 'Definir qué información guarda el sistema y cómo se relaciona entre sí.',
+          'Diseño de arquitectura':
+            'Definir las partes del sistema y cómo se conectan, representadas con diagramas UML.',
+          'Prototipo de interfaz':
+            'Bocetos de cada pantalla y un prototipo para revisar el flujo antes de construirlo.',
+          'Documento de diseño de software (SDD)':
+            'Reúne el modelo de datos, los diagramas UML y el prototipo de interfaz en un solo documento.',
+        } as Record<string, string>,
+      },
+      {
+        id: 'build',
+        name: 'Implementación',
+        activities: [
+          'Desarrollo de funcionalidades',
+          'Revisión de avances',
+        ],
+        deliverables: [] as string[],
+        details: {
+          'Desarrollo de funcionalidades':
+            'Construir cada funcionalidad según el diseño, con control de versiones en Git para mantener un historial ordenado de los cambios.',
+          'Revisión de avances':
+            'Avances funcionando que se revisan durante el desarrollo, para confirmar que el proyecto va en la dirección correcta.',
+        } as Record<string, string>,
+      },
+      {
+        id: 'testing',
+        name: 'Pruebas',
+        activities: [
+          'Pruebas unitarias, de integración y end-to-end',
+          'Pruebas de aceptación',
+        ],
+        deliverables: ['Informe de pruebas'],
+        details: {
+          'Pruebas unitarias, de integración y end-to-end':
+            'Cada parte por separado, las partes conectadas entre sí y el sistema completo funcionando.',
+          'Pruebas de aceptación': 'Revisar con el cliente que el sistema cumple lo acordado en los requerimientos.',
+          'Informe de pruebas':
+            'Qué se probó, cómo y con qué resultado.',
+        } as Record<string, string>,
+      },
+      {
+        id: 'deploy',
+        name: 'Despliegue y entrega',
+        activities: [
+          'Puesta en producción',
+          'Traspaso de accesos y credenciales',
+        ],
+        deliverables: [
+          'Sistema en producción',
+          'Código fuente',
+          'Documentación técnica',
+          'Manual de usuario',
+        ],
+        details: {
+          'Puesta en producción':
+            'Publicar el sistema en la infraestructura adecuada para el proyecto (hosting, VPS o nube), con dominio y conexión segura configurados.',
+          'Traspaso de accesos y credenciales':
+            'Entrega de los accesos al hosting, dominio y servicios usados en el proyecto.',
+          'Sistema en producción': 'El sistema publicado y funcionando en su dirección definitiva.',
+          'Documentación técnica':
+            'Cómo está construido el sistema y cómo instalarlo, configurarlo y mantenerlo.',
+          'Manual de usuario': 'Guía paso a paso para usar el sistema en el día a día, cuando el proyecto lo requiere.',
+          'Código fuente':
+            'Todo el código con su historial de cambios y la versión compilada cuando el proyecto lo requiere, en un .zip con la carpeta .git o mediante traspaso del repositorio si se solicita.',
+        } as Record<string, string>,
+      },
+      {
+        id: 'maintenance',
+        name: 'Mantenimiento',
+        activities: ['Soporte por un período', 'Corrección de errores', 'Mejoras y actualizaciones', 'Respaldos'],
+        deliverables: ['Nuevas versiones'],
+        details: {
+          'Soporte por un período':
+            'Acompañamiento después de la entrega, durante el tiempo acordado, para resolver dudas o fallas.',
+          'Corrección de errores': 'Arreglar los fallos que aparezcan con el uso real del sistema.',
+          'Mejoras y actualizaciones':
+            'Nuevas funcionalidades y actualización de dependencias para mantener el sistema seguro y vigente.',
+          Respaldos: 'Copias periódicas de la información, para recuperarla si algo falla.',
+          'Nuevas versiones': 'Cada cambio se entrega como una nueva versión, con su código y el detalle de lo que cambió.',
+        } as Record<string, string>,
       },
     ],
   },
