@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import diplomaLarge from '../assets/education/diploma-1200.webp'
 import diplomaFull from '../assets/education/diploma-2000.webp'
 import diplomaSmall from '../assets/education/diploma-700.webp'
@@ -10,7 +10,7 @@ import { BadgeCarousel } from './BadgeCarousel'
 import styles from './Education.module.css'
 
 const FROM = 2020
-const TO = 2024
+const TO = 2023
 const YEARS = Array.from({ length: TO - FROM + 1 }, (_, i) => FROM + i)
 
 export function Education() {
@@ -33,7 +33,12 @@ export function Education() {
             {e.school}
           </p>
 
-          <div className={styles.track} role="img" aria-label={e.timelineLabel}>
+          <div
+            className={styles.track}
+            role="img"
+            aria-label={e.timelineLabel}
+            style={{ '--years': YEARS.length } as CSSProperties}
+          >
             <span className={styles.rail} aria-hidden>
               <span className={styles.fill} />
             </span>

@@ -89,8 +89,8 @@
 }
 
 .ticks {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(var(--years), minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -98,18 +98,17 @@
 
 .tick {
   position: relative;
-  width: 0;
   padding-top: 0.85rem;
   font-family: var(--mono);
   font-size: 0.68rem;
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
-  display: flex;
-  justify-content: center;
+  text-align: center;
 }
 
-.tick::before {
+.tick::before,
+.tick:last-child::after {
   content: '';
   position: absolute;
   top: -5px;
@@ -117,6 +116,11 @@
   width: 1px;
   height: 8px;
   background: var(--ink);
+}
+
+.tick:last-child::after {
+  left: auto;
+  right: -0.5px;
 }
 
 .tick:first-child,
