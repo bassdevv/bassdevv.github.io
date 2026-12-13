@@ -59,7 +59,6 @@ const SECTION_POSE: Record<SectionId, Pose> = {
   portfolio: 'phone',
   services: 'coffee',
   process: 'think',
-  updates: 'phone',
   contact: 'wave',
 }
 const SITTING: Pose[] = ['laptop', 'phone']

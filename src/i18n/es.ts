@@ -12,12 +12,11 @@ export const es = {
     portfolio: 'Portafolio',
     services: 'Servicios',
     process: 'Cómo trabajo',
-    updates: 'Novedades',
     contact: 'Contacto',
   },
   groups: {
     profile: 'Perfil',
-    path: 'Trayectoria',
+    path: 'Stack',
     work: 'Trabajo',
     connect: 'Conecta',
   },

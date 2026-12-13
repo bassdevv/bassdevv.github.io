@@ -14,12 +14,11 @@ export const en: Dictionary = {
     portfolio: 'Portfolio',
     services: 'Services',
     process: 'How I work',
-    updates: 'Updates',
     contact: 'Contact',
   },
   groups: {
     profile: 'Profile',
-    path: 'Journey',
+    path: 'Stack',
     work: 'Work',
     connect: 'Connect',
   },
