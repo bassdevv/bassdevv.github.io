@@ -1,9 +1,13 @@
+import { Plus } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Section } from '../components/Section'
 import { TechIcon } from '../components/icons/TechIcon'
 import { TECH, TECH_FILTERS, type Tech, type TechFilter } from '../config/tech'
 import { useI18n } from '../i18n/useI18n'
 import styles from './TechStack.module.css'
+
+const ZAP_MS = 1100
+const ZAP_COOLDOWN = 2500
 
 const inFilter = (f: TechFilter) =>
   f === 'all' ? TECH : TECH.filter((t) => t.categories.includes(f))
@@ -12,7 +16,21 @@ export function TechStack() {
   const { t } = useI18n()
   const [filter, setFilter] = useState<TechFilter>('all')
   const [open, setOpen] = useState<string | null>(null)
+  const [zap, setZap] = useState<string | null>(null)
+  const lastZap = useRef(-Infinity)
+  const zapTimer = useRef(0)
   const items = inFilter(filter)
+
+  useEffect(() => () => window.clearTimeout(zapTimer.current), [])
+
+  const toggle = (name: string, isOpen: boolean, now: number) => {
+    setOpen(isOpen ? null : name)
+    if (isOpen || now - lastZap.current < ZAP_COOLDOWN) return
+    lastZap.current = now
+    setZap(name)
+    window.clearTimeout(zapTimer.current)
+    zapTimer.current = window.setTimeout(() => setZap(null), ZAP_MS)
+  }
 
   const choose = (f: TechFilter) => {
     setFilter(f)
@@ -38,18 +56,26 @@ export function TechStack() {
 
       <ul key={filter} className={styles.grid} aria-live="polite">
         {items.map((x, i) => {
-          const isOpen = open === x.name && Boolean(t.stack.notes[x.icon])
+          const hasNote = Boolean(t.stack.notes[x.icon])
+          const isOpen = open === x.name && hasNote
           return (
-            <li key={x.name} style={{ '--i': i } as CSSProperties} className={styles.item} data-open={isOpen || undefined}>
+            <li
+              key={x.name}
+              style={{ '--i': i } as CSSProperties}
+              className={styles.item}
+              data-open={isOpen || undefined}
+              data-zap={zap === x.name || undefined}
+            >
               <button
                 type="button"
                 className={styles.card}
                 aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? null : x.name)}
+                onClick={(e) => (hasNote ? toggle(x.name, isOpen, e.timeStamp) : setOpen(null))}
               >
                 <span className={styles.num} aria-hidden>
                   {String(i + 1).padStart(2, '0')}
                 </span>
+                {hasNote && <Plus size={12} strokeWidth={2} aria-hidden className={styles.plus} />}
                 <TechIcon name={x.icon} className={styles.logo} />
                 <span className={styles.name}>{x.name}</span>
               </button>

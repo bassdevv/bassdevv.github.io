@@ -4,9 +4,8 @@ import {
   CloudUpload,
   Database,
   DatabaseBackup,
-  DraftingCompass,
   Globe,
-  Map,
+  Monitor,
   Smartphone,
   Workflow,
   type LucideIcon,
@@ -19,11 +18,10 @@ import styles from './Services.module.css'
 const ICONS: Record<string, LucideIcon> = {
   web: Globe,
   mobile: Smartphone,
+  desktop: Monitor,
   api: Cable,
   automation: Workflow,
-  gis: Map,
   database: Database,
-  architecture: DraftingCompass,
   deploy: CloudUpload,
   backups: DatabaseBackup,
 }
@@ -60,13 +58,15 @@ export function Services() {
                   onFocus={() => preview(item.id)}
                   onClick={() => toggle(item.id)}
                 >
-                  {item.name}
+                  <span className={styles.tabLabel}>
+                    {Icon && <Icon className={styles.tabIcon} size={22} strokeWidth={1.5} aria-hidden />}
+                    {item.name}
+                  </span>
                   <ChevronDown className={styles.chevron} size={18} aria-hidden />
                 </button>
                 <div className={styles.fold} data-open={open || undefined}>
                   <div className={styles.foldInner}>
-                    {Icon && <Icon className={styles.foldIcon} size={40} strokeWidth={1} aria-hidden />}
-                    <p className={styles.foldText}>{item.description}</p>
+                    <Points items={item.points} />
                   </div>
                 </div>
               </li>
@@ -76,10 +76,23 @@ export function Services() {
 
         <div key={current.id} className={styles.panel} aria-live="polite">
           {CurrentIcon && <CurrentIcon className={styles.panelIcon} strokeWidth={0.75} aria-hidden />}
-          <h3 className={styles.panelName}>{current.name}</h3>
-          <p className={styles.panelText}>{current.description}</p>
+          <div className={styles.panelBody}>
+            <h3 className={styles.panelName}>{current.name}</h3>
+            <Points items={current.points} />
+          </div>
         </div>
       </div>
     </Section>
+  )
+}
+
+function Points({ items }: { items?: string[] }) {
+  if (!items?.length) return null
+  return (
+    <ul className={styles.points}>
+      {items.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
   )
 }
