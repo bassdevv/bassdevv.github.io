@@ -107,6 +107,7 @@ export function Pet({ active }: { active: SectionId }) {
   const bubbleTimer = useRef(0)
   const pendingTimer = useRef(0)
   const lastSwitch = useRef(0)
+  const bubbleUntil = useRef(0)
   const hitMaps = useRef<Partial<Record<Pose, ImageData>>>({})
   const [hit, setHit] = useState(false)
   const [laughing, setLaughing] = useState(0)
@@ -126,6 +127,7 @@ export function Pet({ active }: { active: SectionId }) {
   const say = useCallback((text: string) => {
     window.clearTimeout(bubbleTimer.current)
     setBubble(text)
+    bubbleUntil.current = performance.now() + BUBBLE_MS
     bubbleTimer.current = window.setTimeout(() => setBubble(null), BUBBLE_MS)
   }, [])
 
@@ -161,15 +163,19 @@ export function Pet({ active }: { active: SectionId }) {
   )
 
   const go = useCallback(
-    (next: Pose) => {
-      window.clearTimeout(pendingTimer.current)
-      if (poseRef.current === next) return
-      const wait = lastSwitch.current + MIN_GAP - performance.now()
-      if (wait > 0) {
-        pendingTimer.current = window.setTimeout(() => apply(next), wait)
-        return
+    (next: Pose, patient = false) => {
+      const run = () => {
+        if (poseRef.current === next) return
+        const ready = Math.max(lastSwitch.current + MIN_GAP, patient ? bubbleUntil.current : 0)
+        const wait = ready - performance.now()
+        if (wait > 0) {
+          pendingTimer.current = window.setTimeout(run, wait)
+          return
+        }
+        apply(next)
       }
-      apply(next)
+      window.clearTimeout(pendingTimer.current)
+      run()
     },
     [apply],
   )
@@ -296,7 +302,7 @@ export function Pet({ active }: { active: SectionId }) {
     const id = window.setTimeout(() => {
       if (hovering.current) return
       sleeping.current = false
-      go(SECTION_POSE[active])
+      go(SECTION_POSE[active], true)
     }, SECTION_SETTLE)
     return () => window.clearTimeout(id)
   }, [active, go])
@@ -306,12 +312,12 @@ export function Pet({ active }: { active: SectionId }) {
     if (hovering.current || !hold) return
     const id = window.setTimeout(() => {
       if (pose !== 'idle') {
-        go(NEXT[pose] ?? 'idle')
+        go(NEXT[pose] ?? 'idle', true)
         return
       }
       const next = pick(ACTIVITIES, lastActivity.current)
       lastActivity.current = next
-      go(next)
+      go(next, true)
     }, between(...hold))
     return () => window.clearTimeout(id)
   }, [pose, go])
